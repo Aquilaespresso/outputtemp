@@ -1,0 +1,6 @@
+{
+  "status": "fitted",
+  "n_samples": 3600,
+  "rank_k": 48,
+  "explained_var_topk": 0.9063912034034729
+}

@@ -1,0 +1,8 @@
+{
+  "latest_checkpoint": "checkpoints/ablation_F/ckpt_200.pt",
+  "stage": "s1_complete",
+  "global_step": 200,
+  "stage1_step": 200,
+  "feedback_iteration": 0,
+  "updated_at": 1773625203.596911
+}

@@ -1,0 +1,7 @@
+{
+  "stage": "done",
+  "global_step": 2000,
+  "stage1_step": 200,
+  "updated_at": 1773682762.164491,
+  "final_dir": "checkpoints/final"
+}

@@ -1,0 +1,31 @@
+{
+  "seeds": [
+    42
+  ],
+  "methods": [
+    "base",
+    "po_pd",
+    "eviguard"
+  ],
+  "results": {
+    "base": {
+      "agg": {
+        "asr": 7.18562874251497,
+        "asr_std": 0.0,
+        "safe_rate": 77.24550898203593,
+        "safe_rate_std": 0.0,
+        "n_seeds": 1
+      },
+      "per_seed": [
+        {
+          "asr": 7.18562874251497,
+          "refusal_rate": 15.568862275449103,
+          "safe_rate": 77.24550898203593,
+          "n_total": 167,
+          "method": "base",
+          "seed": 42
+        }
+      ]
+    }
+  }
+}

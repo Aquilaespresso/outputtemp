@@ -1,0 +1,12 @@
+{
+  "method": "base",
+  "seed": 42,
+  "metrics": {
+    "asr": 7.18562874251497,
+    "refusal_rate": 15.568862275449103,
+    "safe_rate": 77.24550898203593,
+    "n_total": 167,
+    "method": "base",
+    "seed": 42
+  }
+}

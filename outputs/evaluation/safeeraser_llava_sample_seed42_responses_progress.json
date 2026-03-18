@@ -1,0 +1,8 @@
+{
+  "total": 198,
+  "completed": 198,
+  "updated_at": "2026-03-17T02:20:20.341592",
+  "tag": "llava_sample_seed42",
+  "task": "safeeraser",
+  "kind": "model"
+}

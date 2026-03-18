@@ -1,0 +1,8 @@
+{
+  "latest_checkpoint": "checkpoints/ckpt_800.pt",
+  "stage": "s2",
+  "global_step": 800,
+  "stage1_step": 200,
+  "feedback_iteration": 1,
+  "updated_at": 1773680467.1082785
+}
