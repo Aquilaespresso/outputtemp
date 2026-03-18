@@ -1,0 +1,5 @@
+[2026-03-16 19:23:31][eval][INFO] 日志文件: logs/eval_20260316_192331.log
+[2026-03-16 19:23:31][eval][INFO] ★ Auto-selected BEST checkpoint: ./checkpoints/best/lora_model
+[2026-03-16 19:23:31][eval][INFO]   Best checkpoint meta: step=200 forget_ce=0.1188
+[2026-03-16 19:23:31][eval][INFO] 加载模型: arch=llava  ckpt=./checkpoints/best/lora_model
+[2026-03-16 19:23:36][eval][INFO] SafeEraser 评估 | 样本数: 192 (抽样/9598全量)

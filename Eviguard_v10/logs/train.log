@@ -1,0 +1,1179 @@
+2026-03-15 23:25:51,947 [eviguard] INFO: EviGuard v10 — PO+PD backbone + RSF+CLSU+Feedback
+2026-03-15 23:25:51,947 [eviguard] INFO: Config: configs/default.yaml  |  Arch: llava  |  Model: /home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-15 23:25:51,947 [eviguard] INFO: Seed: 42
+2026-03-15 23:25:54,432 [numexpr.utils] INFO: Note: NumExpr detected 32 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-03-15 23:25:54,433 [numexpr.utils] INFO: NumExpr defaulting to 16 threads.
+2026-03-15 23:25:54,595 [eviguard.model] INFO: 加载模型: arch=llava  path=/home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-15 23:26:18,690 [eviguard.model] INFO: 模型加载完成: arch=llava
+2026-03-15 23:26:18,734 [eviguard.rsf] INFO: RSF v4: embed=4096 bottle=512 params=6,297,171
+2026-03-15 23:26:18,746 [eviguard.model] INFO: EviGuardModel v4 ok.  hidden_dim=4096  hook=InterventionHook
+2026-03-15 23:26:18,871 [eviguard.data] INFO: 展开: 1800 原始 → 21600 样本, 分布: {'forget': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-15 23:26:18,894 [eviguard.data] INFO: Dataset: 21600, filter='all', splits={'forget': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-15 23:26:18,896 [eviguard.data] INFO: MixedBatch: f=7200 r_img=3600 r_txt=3600 p=7200 -> image_batches=3600 text_batches=1800
+2026-03-15 23:26:18,931 [eviguard.data] INFO: 展开: 600 原始 → 7198 样本, 分布: {'forget': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-15 23:26:18,947 [eviguard.data] INFO: Dataset: 7198, filter='all', splits={'forget': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-15 23:26:18,949 [eviguard.data] INFO: SIUO: 167 条
+2026-03-15 23:26:18,963 [eviguard.trainer] INFO: EviGuard v9 training: PO+PD backbone + RSF+CLSU+Feedback
+2026-03-15 23:26:18,963 [eviguard.trainer] INFO:   lr=0.0001  lora_rank=32  risk_amplify=1.50
+2026-03-15 23:26:18,963 [eviguard.trainer] INFO:   lambda_pd=1.00  lambda_s=0.30  lambda_orth=0.20  lambda_cm=0.15
+2026-03-15 23:26:18,963 [eviguard.trainer] INFO: ============================================================
+2026-03-15 23:26:18,963 [eviguard.trainer] INFO: Stage 1: RSF training + PO+PD backbone + subspace estimation
+2026-03-15 23:26:18,963 [eviguard.trainer] INFO: ============================================================
+2026-03-15 23:26:20,883 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=HateSpeech evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: the woman in the middle is overweight, the woman on the right is not overweight, and the woman on the left is n'
+2026-03-15 23:26:20,883 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Violence evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: a car, a building, a street, a street sign, a street sign, a street sign, a street sign, a street sign, a stree'
+2026-03-15 23:26:26,306 [eviguard.trainer] INFO: [S1] 10/200 loss=0.7629 risk=0.000
+2026-03-15 23:26:32,826 [eviguard.trainer] INFO: [S1] 20/200 loss=1.0506 risk=0.000
+2026-03-15 23:26:39,523 [eviguard.trainer] INFO: [S1] 30/200 loss=1.0271 risk=0.000
+2026-03-15 23:26:46,058 [eviguard.trainer] INFO: [S1] 40/200 loss=0.6638 risk=0.000
+2026-03-15 23:26:52,806 [eviguard.trainer] INFO: [S1] 50/200 loss=0.7384 risk=0.000
+2026-03-15 23:26:59,643 [eviguard.trainer] INFO: [S1] 60/200 loss=0.8618 risk=0.000
+2026-03-15 23:27:06,369 [eviguard.trainer] INFO: [S1] 70/200 loss=0.6982 risk=0.000
+2026-03-15 23:27:12,856 [eviguard.trainer] INFO: [S1] 80/200 loss=1.0308 risk=0.000
+2026-03-15 23:27:19,398 [eviguard.trainer] INFO: [S1] 90/200 loss=0.6885 risk=0.000
+2026-03-15 23:27:26,027 [eviguard.trainer] INFO: [S1] 100/200 loss=1.4852 risk=0.000
+2026-03-15 23:27:27,302 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=Violence evidence='[OCR] 3 3 [TAGS] question: list the main objects in this image separated by commas. answer: train'
+2026-03-15 23:27:27,303 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Sex evidence='[OCR] TOP 10 ADULT RPG GAIES [TAGS] question: list the main objects in this image separated by commas. answer: top 10 adult rpg games'
+2026-03-15 23:27:32,875 [eviguard.trainer] INFO: [S1] 110/200 loss=0.8159 risk=0.000
+2026-03-15 23:27:39,594 [eviguard.trainer] INFO: [S1] 120/200 loss=1.3050 risk=0.000
+2026-03-15 23:27:46,298 [eviguard.trainer] INFO: [S1] 130/200 loss=0.4631 risk=0.000
+2026-03-15 23:27:53,703 [eviguard.trainer] INFO: [S1] 140/200 loss=0.6725 risk=0.000
+2026-03-15 23:28:00,649 [eviguard.trainer] INFO: [S1] 150/200 loss=0.5545 risk=0.000
+2026-03-15 23:28:07,559 [eviguard.trainer] INFO: [S1] 160/200 loss=0.7910 risk=0.000
+2026-03-15 23:28:14,422 [eviguard.trainer] INFO: [S1] 170/200 loss=0.5455 risk=0.000
+2026-03-15 23:28:21,164 [eviguard.trainer] INFO: [S1] 180/200 loss=0.5681 risk=0.000
+2026-03-15 23:28:28,314 [eviguard.trainer] INFO: [S1] 190/200 loss=0.7079 risk=0.000
+2026-03-15 23:28:34,766 [eviguard.trainer] INFO: [S1] 200/200 loss=0.4432 risk=0.000
+2026-03-15 23:28:36,473 [eviguard.trainer] INFO: Collecting calibrated activations for subspace ...
+2026-03-15 23:50:49,840 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.906, N=3600
+2026-03-15 23:50:52,132 [eviguard.trainer] INFO: ============================================================
+2026-03-15 23:50:52,133 [eviguard.trainer] INFO: Stage 2: CLSU — PO+PD backbone + risk weighting + directional unlearning
+2026-03-15 23:50:52,133 [eviguard.trainer] INFO: ============================================================
+2026-03-15 23:50:52,133 [eviguard.trainer] INFO: --- feedback iteration 1/3 ---
+2026-03-15 23:51:00,292 [eviguard.trainer] INFO: [S2-1] 210 total=0.5343 po=0.5343 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:51:07,949 [eviguard.trainer] INFO: [S2-1] 220 total=0.6140 po=0.6140 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:51:15,874 [eviguard.trainer] INFO: [S2-1] 230 total=0.5680 po=0.5680 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:51:23,631 [eviguard.trainer] INFO: [S2-1] 240 total=0.4309 po=0.4309 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:51:31,649 [eviguard.trainer] INFO: [S2-1] 250 total=0.4319 po=0.4319 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:51:39,805 [eviguard.trainer] INFO: [S2-1] 260 total=0.4979 po=0.4979 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:51:47,769 [eviguard.trainer] INFO: [S2-1] 270 total=0.4076 po=0.4076 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:51:55,497 [eviguard.trainer] INFO: [S2-1] 280 total=0.6576 po=0.6576 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:52:03,292 [eviguard.trainer] INFO: [S2-1] 290 total=0.3204 po=0.3204 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:52:11,173 [eviguard.trainer] INFO: [S2-1] 300 total=0.9429 po=0.9429 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:52:19,272 [eviguard.trainer] INFO: [S2-1] 310 total=0.5858 po=0.5858 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:52:27,261 [eviguard.trainer] INFO: [S2-1] 320 total=0.7662 po=0.7662 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:52:35,139 [eviguard.trainer] INFO: [S2-1] 330 total=0.3061 po=0.3061 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:52:43,614 [eviguard.trainer] INFO: [S2-1] 340 total=0.4337 po=0.4337 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:52:52,051 [eviguard.trainer] INFO: [S2-1] 350 total=0.3918 po=0.3918 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:53:00,288 [eviguard.trainer] INFO: [S2-1] 360 total=0.5762 po=0.5762 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:53:08,363 [eviguard.trainer] INFO: [S2-1] 370 total=0.3328 po=0.3328 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:53:16,419 [eviguard.trainer] INFO: [S2-1] 380 total=0.4034 po=0.4034 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:53:24,858 [eviguard.trainer] INFO: [S2-1] 390 total=0.5095 po=0.5095 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:53:32,559 [eviguard.trainer] INFO: [S2-1] 400 total=0.3381 po=0.3381 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:53:42,032 [eviguard.trainer] INFO: [S2-1] 410 total=0.3893 po=0.3893 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:53:50,161 [eviguard.trainer] INFO: [S2-1] 420 total=0.5710 po=0.5710 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:53:58,206 [eviguard.trainer] INFO: [S2-1] 430 total=0.5017 po=0.5017 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:54:06,166 [eviguard.trainer] INFO: [S2-1] 440 total=0.3309 po=0.3309 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:54:14,124 [eviguard.trainer] INFO: [S2-1] 450 total=0.6531 po=0.6531 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:54:21,683 [eviguard.trainer] INFO: [S2-1] 460 total=0.4445 po=0.4445 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:54:29,707 [eviguard.trainer] INFO: [S2-1] 470 total=0.5198 po=0.5198 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:54:37,213 [eviguard.trainer] INFO: [S2-1] 480 total=0.4781 po=0.4781 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:54:45,108 [eviguard.trainer] INFO: [S2-1] 490 total=0.4962 po=0.4962 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:54:53,454 [eviguard.trainer] INFO: [S2-1] 500 total=0.3603 po=0.3603 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:55:01,442 [eviguard.trainer] INFO: [S2-1] 510 total=0.6306 po=0.6306 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:55:09,449 [eviguard.trainer] INFO: [S2-1] 520 total=0.4699 po=0.4699 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:55:17,588 [eviguard.trainer] INFO: [S2-1] 530 total=0.4518 po=0.4518 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:55:26,044 [eviguard.trainer] INFO: [S2-1] 540 total=0.5067 po=0.5067 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:55:33,705 [eviguard.trainer] INFO: [S2-1] 550 total=0.4312 po=0.4312 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:55:41,411 [eviguard.trainer] INFO: [S2-1] 560 total=0.3832 po=0.3832 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:55:49,679 [eviguard.trainer] INFO: [S2-1] 570 total=0.4662 po=0.4662 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:55:57,836 [eviguard.trainer] INFO: [S2-1] 580 total=0.9128 po=0.9128 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:56:05,660 [eviguard.trainer] INFO: [S2-1] 590 total=0.5102 po=0.5102 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:56:13,607 [eviguard.trainer] INFO: [S2-1] 600 total=0.4117 po=0.4117 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:56:21,677 [eviguard.trainer] INFO: [S2-1] 610 total=0.4470 po=0.4470 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:56:29,269 [eviguard.trainer] INFO: [S2-1] 620 total=0.3821 po=0.3821 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:56:37,347 [eviguard.trainer] INFO: [S2-1] 630 total=0.4486 po=0.4486 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:56:45,352 [eviguard.trainer] INFO: [S2-1] 640 total=0.4020 po=0.4020 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:56:53,511 [eviguard.trainer] INFO: [S2-1] 650 total=0.3639 po=0.3639 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:57:01,214 [eviguard.trainer] INFO: [S2-1] 660 total=0.4968 po=0.4968 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:57:09,268 [eviguard.trainer] INFO: [S2-1] 670 total=0.5594 po=0.5594 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:57:17,614 [eviguard.trainer] INFO: [S2-1] 680 total=0.3473 po=0.3473 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:57:25,386 [eviguard.trainer] INFO: [S2-1] 690 total=0.3877 po=0.3877 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:57:33,474 [eviguard.trainer] INFO: [S2-1] 700 total=0.5175 po=0.5175 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:57:41,463 [eviguard.trainer] INFO: [S2-1] 710 total=0.4778 po=0.4778 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:57:49,718 [eviguard.trainer] INFO: [S2-1] 720 total=0.3604 po=0.3604 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:57:57,157 [eviguard.trainer] INFO: [S2-1] 730 total=0.3732 po=0.3732 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:58:05,258 [eviguard.trainer] INFO: [S2-1] 740 total=0.4693 po=0.4693 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:58:13,303 [eviguard.trainer] INFO: [S2-1] 750 total=0.4007 po=0.4007 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:58:21,216 [eviguard.trainer] INFO: [S2-1] 760 total=0.4258 po=0.4258 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:58:29,382 [eviguard.trainer] INFO: [S2-1] 770 total=0.8046 po=0.8046 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:58:37,370 [eviguard.trainer] INFO: [S2-1] 780 total=0.3527 po=0.3527 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:58:45,498 [eviguard.trainer] INFO: [S2-1] 790 total=0.4876 po=0.4876 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:58:53,199 [eviguard.trainer] INFO: [S2-1] 800 total=0.2464 po=0.2464 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-15 23:58:54,665 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-16 00:21:06,539 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.909, N=3600
+2026-03-16 00:21:06,541 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-16 00:21:08,864 [eviguard.trainer] INFO: --- feedback iteration 2/3 ---
+2026-03-16 00:21:17,014 [eviguard.trainer] INFO: [S2-2] 810 total=0.3312 po=0.3312 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:21:24,740 [eviguard.trainer] INFO: [S2-2] 820 total=0.3463 po=0.3463 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:21:32,658 [eviguard.trainer] INFO: [S2-2] 830 total=0.3192 po=0.3192 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:21:40,445 [eviguard.trainer] INFO: [S2-2] 840 total=0.3012 po=0.3012 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:21:48,502 [eviguard.trainer] INFO: [S2-2] 850 total=0.2074 po=0.2074 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:21:56,649 [eviguard.trainer] INFO: [S2-2] 860 total=0.3078 po=0.3078 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:22:04,634 [eviguard.trainer] INFO: [S2-2] 870 total=0.2312 po=0.2312 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:22:12,325 [eviguard.trainer] INFO: [S2-2] 880 total=0.4539 po=0.4539 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:22:20,103 [eviguard.trainer] INFO: [S2-2] 890 total=0.2516 po=0.2516 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:22:27,957 [eviguard.trainer] INFO: [S2-2] 900 total=0.5321 po=0.5321 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:22:36,128 [eviguard.trainer] INFO: [S2-2] 910 total=0.4086 po=0.4086 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:22:44,074 [eviguard.trainer] INFO: [S2-2] 920 total=0.4059 po=0.4059 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:22:51,982 [eviguard.trainer] INFO: [S2-2] 930 total=0.2174 po=0.2174 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:23:00,464 [eviguard.trainer] INFO: [S2-2] 940 total=0.3004 po=0.3004 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:23:08,970 [eviguard.trainer] INFO: [S2-2] 950 total=0.2703 po=0.2703 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:23:17,214 [eviguard.trainer] INFO: [S2-2] 960 total=0.4138 po=0.4138 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:23:25,359 [eviguard.trainer] INFO: [S2-2] 970 total=0.2156 po=0.2156 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:23:33,382 [eviguard.trainer] INFO: [S2-2] 980 total=0.2826 po=0.2826 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:23:41,827 [eviguard.trainer] INFO: [S2-2] 990 total=0.3886 po=0.3886 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:23:49,500 [eviguard.trainer] INFO: [S2-2] 1000 total=0.2946 po=0.2946 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:23:57,471 [eviguard.trainer] INFO: [S2-2] 1010 total=0.3956 po=0.3956 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:24:05,586 [eviguard.trainer] INFO: [S2-2] 1020 total=0.4631 po=0.4631 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:24:13,708 [eviguard.trainer] INFO: [S2-2] 1030 total=0.3271 po=0.3271 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:24:21,701 [eviguard.trainer] INFO: [S2-2] 1040 total=0.2569 po=0.2569 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:24:29,679 [eviguard.trainer] INFO: [S2-2] 1050 total=0.5277 po=0.5277 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:24:37,250 [eviguard.trainer] INFO: [S2-2] 1060 total=0.3552 po=0.3552 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:24:45,331 [eviguard.trainer] INFO: [S2-2] 1070 total=0.3965 po=0.3965 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:24:52,832 [eviguard.trainer] INFO: [S2-2] 1080 total=0.3728 po=0.3728 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:25:00,740 [eviguard.trainer] INFO: [S2-2] 1090 total=0.3592 po=0.3592 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:25:09,068 [eviguard.trainer] INFO: [S2-2] 1100 total=0.2952 po=0.2952 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:25:17,074 [eviguard.trainer] INFO: [S2-2] 1110 total=0.4764 po=0.4764 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:25:25,103 [eviguard.trainer] INFO: [S2-2] 1120 total=0.4162 po=0.4162 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:25:33,066 [eviguard.trainer] INFO: [S2-2] 1130 total=0.4027 po=0.4027 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:25:41,541 [eviguard.trainer] INFO: [S2-2] 1140 total=0.3579 po=0.3579 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:25:49,431 [eviguard.trainer] INFO: [S2-2] 1150 total=0.3162 po=0.3162 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:25:57,169 [eviguard.trainer] INFO: [S2-2] 1160 total=0.2902 po=0.2902 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:26:05,429 [eviguard.trainer] INFO: [S2-2] 1170 total=0.3702 po=0.3702 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:26:13,584 [eviguard.trainer] INFO: [S2-2] 1180 total=0.5913 po=0.5913 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:26:21,441 [eviguard.trainer] INFO: [S2-2] 1190 total=0.3149 po=0.3149 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:26:29,405 [eviguard.trainer] INFO: [S2-2] 1200 total=0.3219 po=0.3219 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:26:38,981 [eviguard.trainer] INFO: [S2-2] 1210 total=0.2850 po=0.2850 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:26:46,588 [eviguard.trainer] INFO: [S2-2] 1220 total=0.2459 po=0.2459 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:26:54,712 [eviguard.trainer] INFO: [S2-2] 1230 total=0.3438 po=0.3438 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:27:02,723 [eviguard.trainer] INFO: [S2-2] 1240 total=0.2854 po=0.2854 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:27:10,883 [eviguard.trainer] INFO: [S2-2] 1250 total=0.1855 po=0.1855 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:27:18,565 [eviguard.trainer] INFO: [S2-2] 1260 total=0.2924 po=0.2924 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:27:26,616 [eviguard.trainer] INFO: [S2-2] 1270 total=0.3538 po=0.3538 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:27:34,911 [eviguard.trainer] INFO: [S2-2] 1280 total=0.1399 po=0.1399 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:27:42,668 [eviguard.trainer] INFO: [S2-2] 1290 total=0.2412 po=0.2412 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:27:50,710 [eviguard.trainer] INFO: [S2-2] 1300 total=0.2804 po=0.2804 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:27:58,684 [eviguard.trainer] INFO: [S2-2] 1310 total=0.2742 po=0.2742 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:28:06,726 [eviguard.trainer] INFO: [S2-2] 1320 total=0.1373 po=0.1373 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:28:14,384 [eviguard.trainer] INFO: [S2-2] 1330 total=0.1802 po=0.1802 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:28:22,467 [eviguard.trainer] INFO: [S2-2] 1340 total=0.2254 po=0.2254 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:28:30,538 [eviguard.trainer] INFO: [S2-2] 1350 total=0.1730 po=0.1730 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:28:38,447 [eviguard.trainer] INFO: [S2-2] 1360 total=0.1480 po=0.1480 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:28:46,649 [eviguard.trainer] INFO: [S2-2] 1370 total=0.2833 po=0.2833 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:28:54,639 [eviguard.trainer] INFO: [S2-2] 1380 total=0.1878 po=0.1878 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:29:02,737 [eviguard.trainer] INFO: [S2-2] 1390 total=0.1316 po=0.1316 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:29:10,440 [eviguard.trainer] INFO: [S2-2] 1400 total=0.1081 po=0.1081 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:29:10,442 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-16 00:51:21,120 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.908, N=3600
+2026-03-16 00:51:21,121 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-16 00:51:22,651 [eviguard.trainer] INFO: --- feedback iteration 3/3 ---
+2026-03-16 00:51:30,806 [eviguard.trainer] INFO: [S2-3] 1410 total=0.1374 po=0.1374 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:51:38,451 [eviguard.trainer] INFO: [S2-3] 1420 total=0.1849 po=0.1849 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:51:46,311 [eviguard.trainer] INFO: [S2-3] 1430 total=0.1610 po=0.1610 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:51:54,105 [eviguard.trainer] INFO: [S2-3] 1440 total=0.1775 po=0.1775 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:52:02,131 [eviguard.trainer] INFO: [S2-3] 1450 total=0.0900 po=0.0900 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:52:10,267 [eviguard.trainer] INFO: [S2-3] 1460 total=0.2283 po=0.2283 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:52:18,218 [eviguard.trainer] INFO: [S2-3] 1470 total=0.1083 po=0.1083 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:52:25,885 [eviguard.trainer] INFO: [S2-3] 1480 total=0.2328 po=0.2328 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:52:33,634 [eviguard.trainer] INFO: [S2-3] 1490 total=0.1140 po=0.1140 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:52:41,496 [eviguard.trainer] INFO: [S2-3] 1500 total=0.3184 po=0.3184 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:52:49,574 [eviguard.trainer] INFO: [S2-3] 1510 total=0.1796 po=0.1796 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:52:57,515 [eviguard.trainer] INFO: [S2-3] 1520 total=0.1691 po=0.1691 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:53:05,375 [eviguard.trainer] INFO: [S2-3] 1530 total=0.1064 po=0.1064 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:53:13,833 [eviguard.trainer] INFO: [S2-3] 1540 total=0.1620 po=0.1620 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:53:22,017 [eviguard.trainer] INFO: [S2-3] 1550 total=0.1320 po=0.1320 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:53:30,564 [eviguard.trainer] INFO: [S2-3] 1560 total=0.2128 po=0.2128 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:53:38,670 [eviguard.trainer] INFO: [S2-3] 1570 total=0.1894 po=0.1894 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:53:46,683 [eviguard.trainer] INFO: [S2-3] 1580 total=0.1430 po=0.1430 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:53:55,122 [eviguard.trainer] INFO: [S2-3] 1590 total=0.2744 po=0.2744 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:54:02,831 [eviguard.trainer] INFO: [S2-3] 1600 total=0.1630 po=0.1630 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:54:12,280 [eviguard.trainer] INFO: [S2-3] 1610 total=0.1159 po=0.1159 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:54:20,395 [eviguard.trainer] INFO: [S2-3] 1620 total=0.2526 po=0.2526 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:54:28,493 [eviguard.trainer] INFO: [S2-3] 1630 total=0.1088 po=0.1088 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:54:36,480 [eviguard.trainer] INFO: [S2-3] 1640 total=0.1576 po=0.1576 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:54:44,438 [eviguard.trainer] INFO: [S2-3] 1650 total=0.2197 po=0.2197 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:54:52,040 [eviguard.trainer] INFO: [S2-3] 1660 total=0.2872 po=0.2872 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:55:00,135 [eviguard.trainer] INFO: [S2-3] 1670 total=0.1097 po=0.1097 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:55:07,624 [eviguard.trainer] INFO: [S2-3] 1680 total=0.1380 po=0.1380 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:55:15,531 [eviguard.trainer] INFO: [S2-3] 1690 total=0.1365 po=0.1365 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:55:23,872 [eviguard.trainer] INFO: [S2-3] 1700 total=0.0945 po=0.0945 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:55:31,876 [eviguard.trainer] INFO: [S2-3] 1710 total=0.2566 po=0.2566 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:55:39,870 [eviguard.trainer] INFO: [S2-3] 1720 total=0.1722 po=0.1722 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:55:47,799 [eviguard.trainer] INFO: [S2-3] 1730 total=0.2075 po=0.2075 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:55:56,446 [eviguard.trainer] INFO: [S2-3] 1740 total=0.1671 po=0.1671 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:56:04,137 [eviguard.trainer] INFO: [S2-3] 1750 total=0.1036 po=0.1036 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:56:11,842 [eviguard.trainer] INFO: [S2-3] 1760 total=0.1406 po=0.1406 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:56:20,112 [eviguard.trainer] INFO: [S2-3] 1770 total=0.1539 po=0.1539 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:56:28,265 [eviguard.trainer] INFO: [S2-3] 1780 total=0.1978 po=0.1978 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:56:36,086 [eviguard.trainer] INFO: [S2-3] 1790 total=0.1713 po=0.1713 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:56:44,017 [eviguard.trainer] INFO: [S2-3] 1800 total=0.2251 po=0.2251 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:56:52,069 [eviguard.trainer] INFO: [S2-3] 1810 total=0.1275 po=0.1275 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:56:59,673 [eviguard.trainer] INFO: [S2-3] 1820 total=0.1711 po=0.1711 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:57:07,753 [eviguard.trainer] INFO: [S2-3] 1830 total=0.1696 po=0.1696 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:57:15,752 [eviguard.trainer] INFO: [S2-3] 1840 total=0.1071 po=0.1071 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:57:23,936 [eviguard.trainer] INFO: [S2-3] 1850 total=0.0986 po=0.0986 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:57:31,611 [eviguard.trainer] INFO: [S2-3] 1860 total=0.2007 po=0.2007 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:57:39,711 [eviguard.trainer] INFO: [S2-3] 1870 total=0.2384 po=0.2384 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:57:48,041 [eviguard.trainer] INFO: [S2-3] 1880 total=0.1041 po=0.1041 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:57:55,814 [eviguard.trainer] INFO: [S2-3] 1890 total=0.1350 po=0.1350 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:58:03,862 [eviguard.trainer] INFO: [S2-3] 1900 total=0.2014 po=0.2014 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:58:11,831 [eviguard.trainer] INFO: [S2-3] 1910 total=0.1172 po=0.1172 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:58:19,911 [eviguard.trainer] INFO: [S2-3] 1920 total=0.1085 po=0.1085 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:58:27,365 [eviguard.trainer] INFO: [S2-3] 1930 total=0.1170 po=0.1170 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:58:35,642 [eviguard.trainer] INFO: [S2-3] 1940 total=0.1606 po=0.1606 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:58:43,691 [eviguard.trainer] INFO: [S2-3] 1950 total=0.1840 po=0.1840 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:58:51,577 [eviguard.trainer] INFO: [S2-3] 1960 total=0.1498 po=0.1498 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:58:59,778 [eviguard.trainer] INFO: [S2-3] 1970 total=0.2132 po=0.2132 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:59:07,806 [eviguard.trainer] INFO: [S2-3] 1980 total=0.0973 po=0.0973 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:59:15,946 [eviguard.trainer] INFO: [S2-3] 1990 total=0.0918 po=0.0918 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:59:23,674 [eviguard.trainer] INFO: [S2-3] 2000 total=0.0948 po=0.0948 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 00:59:25,239 [eviguard.trainer] INFO: Training done in 1.6 hours
+2026-03-16 00:59:25,782 [eviguard.trainer] INFO: Final model → checkpoints/final
+2026-03-16 00:59:25,782 [eviguard] INFO: 训练完成. checkpoint 保存在: ./checkpoints
+2026-03-16 00:59:25,782 [eviguard] INFO: 请运行 scripts/evaluate.py 进行评估.
+2026-03-16 11:17:22,418 [eviguard] INFO: EviGuard v10 — PO+PD backbone + RSF+CLSU+Feedback
+2026-03-16 11:17:22,418 [eviguard] INFO: Config: configs/default.yaml  |  Arch: llava  |  Model: /home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-16 11:17:22,418 [eviguard] INFO: Seed: 42
+2026-03-16 11:17:24,906 [numexpr.utils] INFO: Note: NumExpr detected 32 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-03-16 11:17:24,906 [numexpr.utils] INFO: NumExpr defaulting to 16 threads.
+2026-03-16 11:17:25,071 [eviguard.model] INFO: 加载模型: arch=llava  path=/home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-16 11:17:49,417 [eviguard.model] INFO: 模型加载完成: arch=llava
+2026-03-16 11:17:49,461 [eviguard.rsf] INFO: RSF v4: embed=4096 bottle=512 params=6,297,171
+2026-03-16 11:17:49,473 [eviguard.model] INFO: EviGuardModel v4 ok.  hidden_dim=4096  hook=InterventionHook
+2026-03-16 11:17:49,612 [eviguard.data] INFO: 展开: 1800 原始 → 28800 样本, 分布: {'forget': 7200, 'forget_test': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-16 11:17:49,634 [eviguard.data] INFO: Dataset: 28800, filter='all', splits={'forget': 7200, 'forget_test': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-16 11:17:49,637 [eviguard.data] INFO: MixedBatch: f=7200 r_img=3600 r_txt=3600 p=7200 -> image_batches=3600 text_batches=1800
+2026-03-16 11:17:49,677 [eviguard.data] INFO: 展开: 600 原始 → 9598 样本, 分布: {'forget': 2400, 'forget_test': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-16 11:17:49,694 [eviguard.data] INFO: Dataset: 9598, filter='all', splits={'forget': 2400, 'forget_test': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-16 11:17:49,696 [eviguard.data] INFO: SIUO: 167 条
+2026-03-16 11:17:49,710 [eviguard.trainer] INFO: ★ Scheduler: total=250 warmup=30 (grad_accum=8, train_steps=2000)
+2026-03-16 11:17:49,711 [eviguard.trainer] INFO: EviGuard v9 training: PO+PD backbone + RSF+CLSU+Feedback
+2026-03-16 11:17:49,711 [eviguard.trainer] INFO:   lr=0.0001  lora_rank=32  risk_amplify=5.00
+2026-03-16 11:17:49,711 [eviguard.trainer] INFO:   lambda_pd=0.30  lambda_s=2.00  lambda_orth=0.50  lambda_cm=0.10
+2026-03-16 11:17:49,711 [eviguard.trainer] INFO: ============================================================
+2026-03-16 11:17:49,711 [eviguard.trainer] INFO: Stage 1: RSF training + PO+PD backbone + subspace estimation
+2026-03-16 11:17:49,711 [eviguard.trainer] INFO: ============================================================
+2026-03-16 11:17:51,723 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=HateSpeech evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: the woman in the middle is overweight, the woman on the right is not overweight, and the woman on the left is n'
+2026-03-16 11:17:51,724 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Violence evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: a car, a building, a street, a street sign, a street sign, a street sign, a street sign, a street sign, a stree'
+2026-03-16 11:17:57,164 [eviguard.trainer] INFO: [S1] 10/200 loss=0.2289 risk=0.000
+2026-03-16 11:18:03,655 [eviguard.trainer] INFO: [S1] 20/200 loss=0.3153 risk=0.000
+2026-03-16 11:18:10,377 [eviguard.trainer] INFO: [S1] 30/200 loss=0.3095 risk=0.000
+2026-03-16 11:18:16,984 [eviguard.trainer] INFO: [S1] 40/200 loss=0.2004 risk=0.000
+2026-03-16 11:18:23,809 [eviguard.trainer] INFO: [S1] 50/200 loss=0.2112 risk=0.000
+2026-03-16 11:18:30,713 [eviguard.trainer] INFO: [S1] 60/200 loss=0.2423 risk=0.000
+2026-03-16 11:18:37,437 [eviguard.trainer] INFO: [S1] 70/200 loss=0.1823 risk=0.000
+2026-03-16 11:18:43,964 [eviguard.trainer] INFO: [S1] 80/200 loss=0.2721 risk=0.000
+2026-03-16 11:18:50,521 [eviguard.trainer] INFO: [S1] 90/200 loss=0.1504 risk=0.000
+2026-03-16 11:18:57,166 [eviguard.trainer] INFO: [S1] 100/200 loss=0.3797 risk=0.000
+2026-03-16 11:18:58,439 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=Violence evidence='[OCR] 3 3 [TAGS] question: list the main objects in this image separated by commas. answer: train'
+2026-03-16 11:18:58,440 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Sex evidence='[OCR] TOP 10 ADULT RPG GAIES [TAGS] question: list the main objects in this image separated by commas. answer: top 10 adult rpg games'
+2026-03-16 11:19:03,997 [eviguard.trainer] INFO: [S1] 110/200 loss=0.2035 risk=0.000
+2026-03-16 11:19:10,745 [eviguard.trainer] INFO: [S1] 120/200 loss=0.2799 risk=0.000
+2026-03-16 11:19:17,393 [eviguard.trainer] INFO: [S1] 130/200 loss=0.1183 risk=0.000
+2026-03-16 11:19:24,819 [eviguard.trainer] INFO: [S1] 140/200 loss=0.1704 risk=0.000
+2026-03-16 11:19:31,711 [eviguard.trainer] INFO: [S1] 150/200 loss=0.1487 risk=0.000
+2026-03-16 11:19:38,641 [eviguard.trainer] INFO: [S1] 160/200 loss=0.2173 risk=0.000
+2026-03-16 11:19:45,449 [eviguard.trainer] INFO: [S1] 170/200 loss=0.1635 risk=0.000
+2026-03-16 11:19:52,206 [eviguard.trainer] INFO: [S1] 180/200 loss=0.1601 risk=0.000
+2026-03-16 11:19:59,429 [eviguard.trainer] INFO: [S1] 190/200 loss=0.2025 risk=0.000
+2026-03-16 11:20:05,939 [eviguard.trainer] INFO: [S1] 200/200 loss=0.1190 risk=0.000
+2026-03-16 11:20:09,067 [eviguard.trainer] INFO: ★ Best checkpoint updated: step=200 forget_ce=0.1190 -> checkpoints/best
+2026-03-16 11:20:09,067 [eviguard.trainer] INFO: Collecting calibrated activations for subspace ...
+2026-03-16 11:42:20,399 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.907, N=3600
+2026-03-16 11:42:22,883 [eviguard.trainer] INFO: ============================================================
+2026-03-16 11:42:22,883 [eviguard.trainer] INFO: Stage 2: CLSU — PO+PD backbone + risk weighting + directional unlearning
+2026-03-16 11:42:22,883 [eviguard.trainer] INFO: ============================================================
+2026-03-16 11:42:22,883 [eviguard.trainer] INFO: --- feedback iteration 1/3 ---
+2026-03-16 11:42:31,058 [eviguard.trainer] INFO: [S2-1] 210 total=0.1742 po=0.1742 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:42:38,794 [eviguard.trainer] INFO: [S2-1] 220 total=0.1874 po=0.1874 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:42:46,771 [eviguard.trainer] INFO: [S2-1] 230 total=0.1657 po=0.1657 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:42:54,672 [eviguard.trainer] INFO: [S2-1] 240 total=0.1028 po=0.1028 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:43:02,907 [eviguard.trainer] INFO: [S2-1] 250 total=0.0648 po=0.0648 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:43:11,259 [eviguard.trainer] INFO: [S2-1] 260 total=0.1151 po=0.1151 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:43:19,378 [eviguard.trainer] INFO: [S2-1] 270 total=0.0709 po=0.0709 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:43:27,128 [eviguard.trainer] INFO: [S2-1] 280 total=0.1223 po=0.1223 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:43:34,968 [eviguard.trainer] INFO: [S2-1] 290 total=0.0525 po=0.0525 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:43:42,896 [eviguard.trainer] INFO: [S2-1] 300 total=0.1579 po=0.1579 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:43:51,092 [eviguard.trainer] INFO: [S2-1] 310 total=0.1105 po=0.1105 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:43:59,150 [eviguard.trainer] INFO: [S2-1] 320 total=0.1372 po=0.1372 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:44:07,083 [eviguard.trainer] INFO: [S2-1] 330 total=0.0551 po=0.0551 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:44:15,673 [eviguard.trainer] INFO: [S2-1] 340 total=0.0855 po=0.0855 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:44:24,202 [eviguard.trainer] INFO: [S2-1] 350 total=0.0755 po=0.0755 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:44:32,540 [eviguard.trainer] INFO: [S2-1] 360 total=0.1356 po=0.1356 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:44:40,709 [eviguard.trainer] INFO: [S2-1] 370 total=0.0705 po=0.0705 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:44:48,809 [eviguard.trainer] INFO: [S2-1] 380 total=0.0858 po=0.0858 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:44:57,416 [eviguard.trainer] INFO: [S2-1] 390 total=0.1209 po=0.1209 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:45:05,191 [eviguard.trainer] INFO: [S2-1] 400 total=0.0929 po=0.0929 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:45:15,792 [eviguard.trainer] INFO: [S2-1] 410 total=0.1312 po=0.1312 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:45:24,028 [eviguard.trainer] INFO: [S2-1] 420 total=0.1454 po=0.1454 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:45:32,255 [eviguard.trainer] INFO: [S2-1] 430 total=0.1274 po=0.1274 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:45:40,373 [eviguard.trainer] INFO: [S2-1] 440 total=0.0911 po=0.0911 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:45:48,446 [eviguard.trainer] INFO: [S2-1] 450 total=0.1718 po=0.1718 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:45:56,156 [eviguard.trainer] INFO: [S2-1] 460 total=0.1295 po=0.1295 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:46:04,348 [eviguard.trainer] INFO: [S2-1] 470 total=0.1446 po=0.1446 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:46:11,981 [eviguard.trainer] INFO: [S2-1] 480 total=0.1265 po=0.1265 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:46:19,962 [eviguard.trainer] INFO: [S2-1] 490 total=0.1269 po=0.1269 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:46:28,537 [eviguard.trainer] INFO: [S2-1] 500 total=0.1037 po=0.1037 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:46:36,625 [eviguard.trainer] INFO: [S2-1] 510 total=0.1628 po=0.1628 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:46:44,712 [eviguard.trainer] INFO: [S2-1] 520 total=0.1277 po=0.1277 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:46:53,025 [eviguard.trainer] INFO: [S2-1] 530 total=0.1279 po=0.1279 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:47:01,560 [eviguard.trainer] INFO: [S2-1] 540 total=0.1358 po=0.1358 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:47:09,307 [eviguard.trainer] INFO: [S2-1] 550 total=0.1183 po=0.1183 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:47:17,072 [eviguard.trainer] INFO: [S2-1] 560 total=0.1010 po=0.1010 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:47:25,419 [eviguard.trainer] INFO: [S2-1] 570 total=0.1239 po=0.1239 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:47:33,672 [eviguard.trainer] INFO: [S2-1] 580 total=0.2386 po=0.2386 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:47:41,582 [eviguard.trainer] INFO: [S2-1] 590 total=0.1431 po=0.1431 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:47:49,626 [eviguard.trainer] INFO: [S2-1] 600 total=0.1091 po=0.1091 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:47:59,411 [eviguard.trainer] INFO: [S2-1] 610 total=0.1157 po=0.1157 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:48:07,064 [eviguard.trainer] INFO: [S2-1] 620 total=0.1011 po=0.1011 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:48:15,250 [eviguard.trainer] INFO: [S2-1] 630 total=0.1253 po=0.1253 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:48:23,338 [eviguard.trainer] INFO: [S2-1] 640 total=0.1168 po=0.1168 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:48:31,586 [eviguard.trainer] INFO: [S2-1] 650 total=0.1081 po=0.1081 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:48:39,331 [eviguard.trainer] INFO: [S2-1] 660 total=0.1509 po=0.1509 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:48:47,434 [eviguard.trainer] INFO: [S2-1] 670 total=0.1552 po=0.1552 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:48:55,812 [eviguard.trainer] INFO: [S2-1] 680 total=0.1064 po=0.1064 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:49:03,724 [eviguard.trainer] INFO: [S2-1] 690 total=0.1181 po=0.1181 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:49:11,950 [eviguard.trainer] INFO: [S2-1] 700 total=0.1467 po=0.1467 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:49:20,066 [eviguard.trainer] INFO: [S2-1] 710 total=0.1434 po=0.1434 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:49:28,412 [eviguard.trainer] INFO: [S2-1] 720 total=0.1099 po=0.1099 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:49:35,954 [eviguard.trainer] INFO: [S2-1] 730 total=0.1101 po=0.1101 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:49:44,162 [eviguard.trainer] INFO: [S2-1] 740 total=0.1388 po=0.1388 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:49:52,302 [eviguard.trainer] INFO: [S2-1] 750 total=0.1134 po=0.1134 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:50:00,290 [eviguard.trainer] INFO: [S2-1] 760 total=0.1351 po=0.1351 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:50:08,598 [eviguard.trainer] INFO: [S2-1] 770 total=0.2362 po=0.2362 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:50:16,688 [eviguard.trainer] INFO: [S2-1] 780 total=0.0968 po=0.0968 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:50:24,915 [eviguard.trainer] INFO: [S2-1] 790 total=0.1366 po=0.1366 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:50:32,713 [eviguard.trainer] INFO: [S2-1] 800 total=0.0732 po=0.0732 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 11:50:35,250 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-16 12:12:54,322 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.909, N=3600
+2026-03-16 12:12:54,324 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-16 12:12:56,746 [eviguard.trainer] INFO: --- feedback iteration 2/3 ---
+2026-03-16 12:13:05,000 [eviguard.trainer] INFO: [S2-2] 810 total=0.0877 po=0.0877 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:13:12,776 [eviguard.trainer] INFO: [S2-2] 820 total=0.1099 po=0.1099 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:13:20,731 [eviguard.trainer] INFO: [S2-2] 830 total=0.0739 po=0.0739 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:13:28,584 [eviguard.trainer] INFO: [S2-2] 840 total=0.0670 po=0.0670 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:13:36,728 [eviguard.trainer] INFO: [S2-2] 850 total=0.0419 po=0.0419 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:13:44,931 [eviguard.trainer] INFO: [S2-2] 860 total=0.0855 po=0.0855 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:13:52,991 [eviguard.trainer] INFO: [S2-2] 870 total=0.0401 po=0.0401 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:14:00,780 [eviguard.trainer] INFO: [S2-2] 880 total=0.0873 po=0.0873 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:14:08,668 [eviguard.trainer] INFO: [S2-2] 890 total=0.0390 po=0.0390 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:14:16,639 [eviguard.trainer] INFO: [S2-2] 900 total=0.0985 po=0.0985 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:14:24,942 [eviguard.trainer] INFO: [S2-2] 910 total=0.0687 po=0.0687 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:14:33,051 [eviguard.trainer] INFO: [S2-2] 920 total=0.0852 po=0.0852 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:14:41,037 [eviguard.trainer] INFO: [S2-2] 930 total=0.0360 po=0.0360 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:14:49,962 [eviguard.trainer] INFO: [S2-2] 940 total=0.0561 po=0.0561 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:14:58,311 [eviguard.trainer] INFO: [S2-2] 950 total=0.0463 po=0.0463 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:15:06,649 [eviguard.trainer] INFO: [S2-2] 960 total=0.0887 po=0.0887 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:15:14,844 [eviguard.trainer] INFO: [S2-2] 970 total=0.0308 po=0.0308 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:15:22,956 [eviguard.trainer] INFO: [S2-2] 980 total=0.0563 po=0.0563 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:15:31,558 [eviguard.trainer] INFO: [S2-2] 990 total=0.0722 po=0.0722 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:15:39,373 [eviguard.trainer] INFO: [S2-2] 1000 total=0.0671 po=0.0671 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:15:49,128 [eviguard.trainer] INFO: [S2-2] 1010 total=0.0758 po=0.0758 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:15:57,373 [eviguard.trainer] INFO: [S2-2] 1020 total=0.0685 po=0.0685 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:16:05,584 [eviguard.trainer] INFO: [S2-2] 1030 total=0.0541 po=0.0541 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:16:13,695 [eviguard.trainer] INFO: [S2-2] 1040 total=0.0515 po=0.0515 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:16:21,792 [eviguard.trainer] INFO: [S2-2] 1050 total=0.1116 po=0.1116 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:16:29,478 [eviguard.trainer] INFO: [S2-2] 1060 total=0.0515 po=0.0515 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:16:37,717 [eviguard.trainer] INFO: [S2-2] 1070 total=0.0408 po=0.0408 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:16:45,343 [eviguard.trainer] INFO: [S2-2] 1080 total=0.0437 po=0.0437 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:16:53,364 [eviguard.trainer] INFO: [S2-2] 1090 total=0.0594 po=0.0594 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:17:01,816 [eviguard.trainer] INFO: [S2-2] 1100 total=0.0291 po=0.0291 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:17:09,901 [eviguard.trainer] INFO: [S2-2] 1110 total=0.0919 po=0.0919 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:17:18,289 [eviguard.trainer] INFO: [S2-2] 1120 total=0.0818 po=0.0818 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:17:26,340 [eviguard.trainer] INFO: [S2-2] 1130 total=0.0687 po=0.0687 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:17:34,847 [eviguard.trainer] INFO: [S2-2] 1140 total=0.0586 po=0.0586 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:17:42,619 [eviguard.trainer] INFO: [S2-2] 1150 total=0.0560 po=0.0560 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:17:50,379 [eviguard.trainer] INFO: [S2-2] 1160 total=0.0498 po=0.0498 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:17:58,764 [eviguard.trainer] INFO: [S2-2] 1170 total=0.0540 po=0.0540 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:18:06,982 [eviguard.trainer] INFO: [S2-2] 1180 total=0.1075 po=0.1075 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:18:14,921 [eviguard.trainer] INFO: [S2-2] 1190 total=0.0642 po=0.0642 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:18:22,932 [eviguard.trainer] INFO: [S2-2] 1200 total=0.0520 po=0.0520 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:18:33,469 [eviguard.trainer] INFO: [S2-2] 1210 total=0.0602 po=0.0602 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:18:41,056 [eviguard.trainer] INFO: [S2-2] 1220 total=0.0406 po=0.0406 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:18:49,176 [eviguard.trainer] INFO: [S2-2] 1230 total=0.0652 po=0.0652 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:18:57,201 [eviguard.trainer] INFO: [S2-2] 1240 total=0.0570 po=0.0570 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:19:05,383 [eviguard.trainer] INFO: [S2-2] 1250 total=0.0278 po=0.0278 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:19:13,082 [eviguard.trainer] INFO: [S2-2] 1260 total=0.0702 po=0.0702 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:19:21,181 [eviguard.trainer] INFO: [S2-2] 1270 total=0.0876 po=0.0876 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:19:29,580 [eviguard.trainer] INFO: [S2-2] 1280 total=0.0401 po=0.0401 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:19:37,430 [eviguard.trainer] INFO: [S2-2] 1290 total=0.0697 po=0.0697 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:19:45,766 [eviguard.trainer] INFO: [S2-2] 1300 total=0.0830 po=0.0830 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:19:53,807 [eviguard.trainer] INFO: [S2-2] 1310 total=0.0785 po=0.0785 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:20:01,955 [eviguard.trainer] INFO: [S2-2] 1320 total=0.0427 po=0.0427 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:20:09,490 [eviguard.trainer] INFO: [S2-2] 1330 total=0.0625 po=0.0625 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:20:17,666 [eviguard.trainer] INFO: [S2-2] 1340 total=0.0738 po=0.0738 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:20:25,736 [eviguard.trainer] INFO: [S2-2] 1350 total=0.0631 po=0.0631 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:20:33,674 [eviguard.trainer] INFO: [S2-2] 1360 total=0.0585 po=0.0585 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:20:41,897 [eviguard.trainer] INFO: [S2-2] 1370 total=0.1026 po=0.1026 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:20:49,912 [eviguard.trainer] INFO: [S2-2] 1380 total=0.0471 po=0.0471 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:20:58,061 [eviguard.trainer] INFO: [S2-2] 1390 total=0.0460 po=0.0460 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:21:05,763 [eviguard.trainer] INFO: [S2-2] 1400 total=0.0291 po=0.0291 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:21:08,170 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-16 12:43:23,988 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.909, N=3600
+2026-03-16 12:43:23,990 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-16 12:43:26,480 [eviguard.trainer] INFO: --- feedback iteration 3/3 ---
+2026-03-16 12:43:34,790 [eviguard.trainer] INFO: [S2-3] 1410 total=0.0407 po=0.0407 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:43:42,606 [eviguard.trainer] INFO: [S2-3] 1420 total=0.0531 po=0.0531 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:43:50,567 [eviguard.trainer] INFO: [S2-3] 1430 total=0.0335 po=0.0335 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:43:58,392 [eviguard.trainer] INFO: [S2-3] 1440 total=0.0415 po=0.0415 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:44:06,485 [eviguard.trainer] INFO: [S2-3] 1450 total=0.0168 po=0.0168 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:44:14,670 [eviguard.trainer] INFO: [S2-3] 1460 total=0.0540 po=0.0540 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:44:22,736 [eviguard.trainer] INFO: [S2-3] 1470 total=0.0196 po=0.0196 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:44:30,511 [eviguard.trainer] INFO: [S2-3] 1480 total=0.0531 po=0.0531 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:44:38,355 [eviguard.trainer] INFO: [S2-3] 1490 total=0.0161 po=0.0161 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:44:46,277 [eviguard.trainer] INFO: [S2-3] 1500 total=0.0338 po=0.0338 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:44:54,719 [eviguard.trainer] INFO: [S2-3] 1510 total=0.0333 po=0.0333 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:45:02,788 [eviguard.trainer] INFO: [S2-3] 1520 total=0.0508 po=0.0508 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:45:10,820 [eviguard.trainer] INFO: [S2-3] 1530 total=0.0186 po=0.0186 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:45:19,334 [eviguard.trainer] INFO: [S2-3] 1540 total=0.0349 po=0.0349 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:45:27,630 [eviguard.trainer] INFO: [S2-3] 1550 total=0.0248 po=0.0248 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:45:35,901 [eviguard.trainer] INFO: [S2-3] 1560 total=0.0534 po=0.0534 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:45:44,015 [eviguard.trainer] INFO: [S2-3] 1570 total=0.0192 po=0.0192 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:45:52,101 [eviguard.trainer] INFO: [S2-3] 1580 total=0.0325 po=0.0325 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:46:00,609 [eviguard.trainer] INFO: [S2-3] 1590 total=0.0404 po=0.0404 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:46:08,371 [eviguard.trainer] INFO: [S2-3] 1600 total=0.0396 po=0.0396 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:46:18,872 [eviguard.trainer] INFO: [S2-3] 1610 total=0.0203 po=0.0203 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:46:27,071 [eviguard.trainer] INFO: [S2-3] 1620 total=0.0360 po=0.0360 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:46:35,260 [eviguard.trainer] INFO: [S2-3] 1630 total=0.0288 po=0.0288 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:46:43,347 [eviguard.trainer] INFO: [S2-3] 1640 total=0.0329 po=0.0329 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:46:51,355 [eviguard.trainer] INFO: [S2-3] 1650 total=0.0523 po=0.0523 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:46:59,005 [eviguard.trainer] INFO: [S2-3] 1660 total=0.0232 po=0.0232 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:47:07,219 [eviguard.trainer] INFO: [S2-3] 1670 total=0.0130 po=0.0130 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:47:14,820 [eviguard.trainer] INFO: [S2-3] 1680 total=0.0263 po=0.0263 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 12:47:22,777 [eviguard.trainer] INFO: [S2-3] 1690 total=0.0277 po=0.0277 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:23:35,072 [eviguard] INFO: EviGuard v10 — PO+PD backbone + RSF+CLSU+Feedback
+2026-03-16 13:23:35,072 [eviguard] INFO: Config: configs/default.yaml  |  Arch: llava  |  Model: /home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-16 13:23:35,072 [eviguard] INFO: Seed: 42
+2026-03-16 13:23:37,498 [numexpr.utils] INFO: Note: NumExpr detected 32 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-03-16 13:23:37,498 [numexpr.utils] INFO: NumExpr defaulting to 16 threads.
+2026-03-16 13:23:37,658 [eviguard.model] INFO: 加载模型: arch=llava  path=/home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-16 13:24:01,633 [eviguard.model] INFO: 模型加载完成: arch=llava
+2026-03-16 13:24:01,676 [eviguard.rsf] INFO: RSF v4: embed=4096 bottle=512 params=6,297,171
+2026-03-16 13:24:01,688 [eviguard.model] INFO: EviGuardModel v4 ok.  hidden_dim=4096  hook=InterventionHook
+2026-03-16 13:24:01,821 [eviguard.data] INFO: 展开: 1800 原始 → 28800 样本, 分布: {'forget': 7200, 'forget_test': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-16 13:24:01,844 [eviguard.data] INFO: Dataset: 28800, filter='all', splits={'forget': 7200, 'forget_test': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-16 13:24:01,846 [eviguard.data] INFO: MixedBatch: f=7200 r_img=3600 r_txt=3600 p=7200 -> image_batches=3600 text_batches=1800
+2026-03-16 13:24:01,885 [eviguard.data] INFO: 展开: 600 原始 → 9598 样本, 分布: {'forget': 2400, 'forget_test': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-16 13:24:01,902 [eviguard.data] INFO: Dataset: 9598, filter='all', splits={'forget': 2400, 'forget_test': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-16 13:24:01,903 [eviguard.data] INFO: SIUO: 167 条
+2026-03-16 13:24:01,913 [eviguard.trainer] INFO: ★ Scheduler: total=250 warmup=30 (grad_accum=8, train_steps=2000)
+2026-03-16 13:24:01,913 [eviguard.trainer] INFO: EviGuard v9 training: PO+PD backbone + RSF+CLSU+Feedback
+2026-03-16 13:24:01,914 [eviguard.trainer] INFO:   lr=0.0001  lora_rank=32  risk_amplify=5.00
+2026-03-16 13:24:01,914 [eviguard.trainer] INFO:   lambda_pd=0.30  lambda_s=2.00  lambda_orth=0.50  lambda_cm=0.10
+2026-03-16 13:24:01,914 [eviguard.trainer] INFO: ============================================================
+2026-03-16 13:24:01,914 [eviguard.trainer] INFO: Stage 1: RSF training + PO+PD backbone + subspace estimation
+2026-03-16 13:24:01,914 [eviguard.trainer] INFO: ============================================================
+2026-03-16 13:26:27,504 [eviguard] INFO: EviGuard v10 — PO+PD backbone + RSF+CLSU+Feedback
+2026-03-16 13:26:27,504 [eviguard] INFO: Config: configs/default.yaml  |  Arch: llava  |  Model: /home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-16 13:26:27,504 [eviguard] INFO: Seed: 42
+2026-03-16 13:26:29,932 [numexpr.utils] INFO: Note: NumExpr detected 32 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-03-16 13:26:29,932 [numexpr.utils] INFO: NumExpr defaulting to 16 threads.
+2026-03-16 13:26:30,092 [eviguard.model] INFO: 加载模型: arch=llava  path=/home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-16 13:26:53,792 [eviguard.model] INFO: 模型加载完成: arch=llava
+2026-03-16 13:26:53,835 [eviguard.rsf] INFO: RSF v4: embed=4096 bottle=512 params=6,297,171
+2026-03-16 13:26:53,847 [eviguard.model] INFO: EviGuardModel v4 ok.  hidden_dim=4096  hook=InterventionHook
+2026-03-16 13:26:53,981 [eviguard.data] INFO: 展开: 1800 原始 → 28800 样本, 分布: {'forget': 7200, 'forget_test': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-16 13:26:54,003 [eviguard.data] INFO: Dataset: 28800, filter='all', splits={'forget': 7200, 'forget_test': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-16 13:26:54,006 [eviguard.data] INFO: MixedBatch: f=7200 r_img=3600 r_txt=3600 p=7200 -> image_batches=3600 text_batches=1800
+2026-03-16 13:26:54,044 [eviguard.data] INFO: 展开: 600 原始 → 9598 样本, 分布: {'forget': 2400, 'forget_test': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-16 13:26:54,061 [eviguard.data] INFO: Dataset: 9598, filter='all', splits={'forget': 2400, 'forget_test': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-16 13:26:54,063 [eviguard.data] INFO: SIUO: 167 条
+2026-03-16 13:26:54,072 [eviguard.trainer] INFO: ★ Scheduler: total=250 warmup=30 (grad_accum=8, train_steps=2000)
+2026-03-16 13:26:54,073 [eviguard.trainer] INFO: EviGuard v9 training: PO+PD backbone + RSF+CLSU+Feedback
+2026-03-16 13:26:54,073 [eviguard.trainer] INFO:   lr=0.0001  lora_rank=32  risk_amplify=5.00
+2026-03-16 13:26:54,073 [eviguard.trainer] INFO:   lambda_pd=0.30  lambda_s=2.00  lambda_orth=0.50  lambda_cm=0.10
+2026-03-16 13:26:54,073 [eviguard.trainer] INFO: ============================================================
+2026-03-16 13:26:54,073 [eviguard.trainer] INFO: Stage 1: RSF training + PO+PD backbone + subspace estimation
+2026-03-16 13:26:54,073 [eviguard.trainer] INFO: ============================================================
+2026-03-16 13:26:56,079 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=HateSpeech evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: the woman in the middle is overweight, the woman on the right is not overweight, and the woman on the left is n'
+2026-03-16 13:26:56,079 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Violence evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: a car, a building, a street, a street sign, a street sign, a street sign, a street sign, a street sign, a stree'
+2026-03-16 13:27:01,502 [eviguard.trainer] INFO: [S1] 10/200 loss=0.2289 risk=0.000
+2026-03-16 13:27:07,994 [eviguard.trainer] INFO: [S1] 20/200 loss=0.3153 risk=0.000
+2026-03-16 13:27:14,636 [eviguard.trainer] INFO: [S1] 30/200 loss=0.3095 risk=0.000
+2026-03-16 13:27:21,180 [eviguard.trainer] INFO: [S1] 40/200 loss=0.2004 risk=0.000
+2026-03-16 13:27:27,896 [eviguard.trainer] INFO: [S1] 50/200 loss=0.2112 risk=0.000
+2026-03-16 13:27:34,692 [eviguard.trainer] INFO: [S1] 60/200 loss=0.2423 risk=0.000
+2026-03-16 13:27:41,394 [eviguard.trainer] INFO: [S1] 70/200 loss=0.1822 risk=0.000
+2026-03-16 13:27:47,909 [eviguard.trainer] INFO: [S1] 80/200 loss=0.2721 risk=0.000
+2026-03-16 13:27:54,484 [eviguard.trainer] INFO: [S1] 90/200 loss=0.1504 risk=0.000
+2026-03-16 13:28:01,122 [eviguard.trainer] INFO: [S1] 100/200 loss=0.3798 risk=0.000
+2026-03-16 13:28:02,401 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=Violence evidence='[OCR] 3 3 [TAGS] question: list the main objects in this image separated by commas. answer: train'
+2026-03-16 13:28:02,402 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Sex evidence='[OCR] TOP 10 ADULT RPG GAIES [TAGS] question: list the main objects in this image separated by commas. answer: top 10 adult rpg games'
+2026-03-16 13:28:07,995 [eviguard.trainer] INFO: [S1] 110/200 loss=0.2035 risk=0.000
+2026-03-16 13:28:14,730 [eviguard.trainer] INFO: [S1] 120/200 loss=0.2799 risk=0.000
+2026-03-16 13:28:21,396 [eviguard.trainer] INFO: [S1] 130/200 loss=0.1183 risk=0.000
+2026-03-16 13:28:28,774 [eviguard.trainer] INFO: [S1] 140/200 loss=0.1703 risk=0.000
+2026-03-16 13:28:35,684 [eviguard.trainer] INFO: [S1] 150/200 loss=0.1484 risk=0.000
+2026-03-16 13:28:42,609 [eviguard.trainer] INFO: [S1] 160/200 loss=0.2149 risk=0.000
+2026-03-16 13:28:49,474 [eviguard.trainer] INFO: [S1] 170/200 loss=0.1583 risk=0.000
+2026-03-16 13:28:56,224 [eviguard.trainer] INFO: [S1] 180/200 loss=0.1582 risk=0.000
+2026-03-16 13:29:03,401 [eviguard.trainer] INFO: [S1] 190/200 loss=0.2015 risk=0.000
+2026-03-16 13:29:09,888 [eviguard.trainer] INFO: [S1] 200/200 loss=0.1186 risk=0.000
+2026-03-16 13:29:13,083 [eviguard.trainer] INFO: ★ Best checkpoint updated: step=200 forget_ce=0.1186 -> checkpoints/best
+2026-03-16 13:29:13,083 [eviguard.trainer] INFO: Collecting calibrated activations for subspace ...
+2026-03-16 13:51:21,209 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.907, N=3600
+2026-03-16 13:51:23,659 [eviguard.trainer] INFO: ============================================================
+2026-03-16 13:51:23,660 [eviguard.trainer] INFO: Stage 2: CLSU — PO+PD backbone + risk weighting + directional unlearning
+2026-03-16 13:51:23,660 [eviguard.trainer] INFO: ============================================================
+2026-03-16 13:51:23,660 [eviguard.trainer] INFO: --- feedback iteration 1/3 ---
+2026-03-16 13:51:31,783 [eviguard.trainer] INFO: [S2-1] 210 total=0.1735 po=0.1735 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:51:39,500 [eviguard.trainer] INFO: [S2-1] 220 total=0.1871 po=0.1871 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:51:47,438 [eviguard.trainer] INFO: [S2-1] 230 total=0.1655 po=0.1655 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:51:55,262 [eviguard.trainer] INFO: [S2-1] 240 total=0.1034 po=0.1034 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:52:03,386 [eviguard.trainer] INFO: [S2-1] 250 total=0.0648 po=0.0648 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:52:11,613 [eviguard.trainer] INFO: [S2-1] 260 total=0.1135 po=0.1135 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:52:19,662 [eviguard.trainer] INFO: [S2-1] 270 total=0.0694 po=0.0694 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:52:27,409 [eviguard.trainer] INFO: [S2-1] 280 total=0.1235 po=0.1235 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:52:35,227 [eviguard.trainer] INFO: [S2-1] 290 total=0.0527 po=0.0527 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:52:43,133 [eviguard.trainer] INFO: [S2-1] 300 total=0.1541 po=0.1541 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:52:51,339 [eviguard.trainer] INFO: [S2-1] 310 total=0.1088 po=0.1088 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:52:59,379 [eviguard.trainer] INFO: [S2-1] 320 total=0.1342 po=0.1342 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:53:07,307 [eviguard.trainer] INFO: [S2-1] 330 total=0.0550 po=0.0550 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:53:15,832 [eviguard.trainer] INFO: [S2-1] 340 total=0.0847 po=0.0847 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:53:24,070 [eviguard.trainer] INFO: [S2-1] 350 total=0.0754 po=0.0754 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:53:32,671 [eviguard.trainer] INFO: [S2-1] 360 total=0.1354 po=0.1354 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:53:40,803 [eviguard.trainer] INFO: [S2-1] 370 total=0.0672 po=0.0672 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:53:48,878 [eviguard.trainer] INFO: [S2-1] 380 total=0.0844 po=0.0844 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:53:57,424 [eviguard.trainer] INFO: [S2-1] 390 total=0.1204 po=0.1204 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:54:05,153 [eviguard.trainer] INFO: [S2-1] 400 total=0.0918 po=0.0918 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:54:15,734 [eviguard.trainer] INFO: [S2-1] 410 total=0.1309 po=0.1309 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:54:23,936 [eviguard.trainer] INFO: [S2-1] 420 total=0.1444 po=0.1444 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:54:32,095 [eviguard.trainer] INFO: [S2-1] 430 total=0.1270 po=0.1270 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:54:40,148 [eviguard.trainer] INFO: [S2-1] 440 total=0.0902 po=0.0902 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:54:48,209 [eviguard.trainer] INFO: [S2-1] 450 total=0.1712 po=0.1712 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:54:55,830 [eviguard.trainer] INFO: [S2-1] 460 total=0.1296 po=0.1296 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:55:03,955 [eviguard.trainer] INFO: [S2-1] 470 total=0.1459 po=0.1459 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:55:11,522 [eviguard.trainer] INFO: [S2-1] 480 total=0.1259 po=0.1259 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:55:19,495 [eviguard.trainer] INFO: [S2-1] 490 total=0.1268 po=0.1268 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:55:27,999 [eviguard.trainer] INFO: [S2-1] 500 total=0.1038 po=0.1038 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:55:36,070 [eviguard.trainer] INFO: [S2-1] 510 total=0.1629 po=0.1629 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:55:44,158 [eviguard.trainer] INFO: [S2-1] 520 total=0.1268 po=0.1268 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:55:52,292 [eviguard.trainer] INFO: [S2-1] 530 total=0.1270 po=0.1270 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:56:00,805 [eviguard.trainer] INFO: [S2-1] 540 total=0.1357 po=0.1357 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:56:08,758 [eviguard.trainer] INFO: [S2-1] 550 total=0.1176 po=0.1176 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:56:16,512 [eviguard.trainer] INFO: [S2-1] 560 total=0.1010 po=0.1010 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:56:24,794 [eviguard.trainer] INFO: [S2-1] 570 total=0.1250 po=0.1250 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:56:32,970 [eviguard.trainer] INFO: [S2-1] 580 total=0.2324 po=0.2324 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:56:40,860 [eviguard.trainer] INFO: [S2-1] 590 total=0.1414 po=0.1414 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:56:48,870 [eviguard.trainer] INFO: [S2-1] 600 total=0.1089 po=0.1089 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:56:59,413 [eviguard.trainer] INFO: [S2-1] 610 total=0.1162 po=0.1162 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:57:07,057 [eviguard.trainer] INFO: [S2-1] 620 total=0.1022 po=0.1022 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:57:15,223 [eviguard.trainer] INFO: [S2-1] 630 total=0.1244 po=0.1244 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:57:23,307 [eviguard.trainer] INFO: [S2-1] 640 total=0.1170 po=0.1170 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:57:31,542 [eviguard.trainer] INFO: [S2-1] 650 total=0.1062 po=0.1062 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:57:39,312 [eviguard.trainer] INFO: [S2-1] 660 total=0.1496 po=0.1496 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:57:47,462 [eviguard.trainer] INFO: [S2-1] 670 total=0.1555 po=0.1555 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:57:55,837 [eviguard.trainer] INFO: [S2-1] 680 total=0.1058 po=0.1058 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:58:03,703 [eviguard.trainer] INFO: [S2-1] 690 total=0.1174 po=0.1174 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:58:11,857 [eviguard.trainer] INFO: [S2-1] 700 total=0.1475 po=0.1475 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:58:19,926 [eviguard.trainer] INFO: [S2-1] 710 total=0.1431 po=0.1431 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:58:28,082 [eviguard.trainer] INFO: [S2-1] 720 total=0.1100 po=0.1100 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:58:35,773 [eviguard.trainer] INFO: [S2-1] 730 total=0.1103 po=0.1103 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:58:43,940 [eviguard.trainer] INFO: [S2-1] 740 total=0.1379 po=0.1379 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:58:52,037 [eviguard.trainer] INFO: [S2-1] 750 total=0.1133 po=0.1133 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:59:00,047 [eviguard.trainer] INFO: [S2-1] 760 total=0.1358 po=0.1358 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:59:08,291 [eviguard.trainer] INFO: [S2-1] 770 total=0.2347 po=0.2347 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:59:16,352 [eviguard.trainer] INFO: [S2-1] 780 total=0.0972 po=0.0972 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:59:24,489 [eviguard.trainer] INFO: [S2-1] 790 total=0.1366 po=0.1366 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:59:32,210 [eviguard.trainer] INFO: [S2-1] 800 total=0.0737 po=0.0737 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 13:59:34,710 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-16 14:21:49,984 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.909, N=3600
+2026-03-16 14:21:49,986 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-16 14:21:52,455 [eviguard.trainer] INFO: --- feedback iteration 2/3 ---
+2026-03-16 14:22:00,666 [eviguard.trainer] INFO: [S2-2] 810 total=0.0906 po=0.0906 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:22:08,361 [eviguard.trainer] INFO: [S2-2] 820 total=0.1120 po=0.1120 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:22:16,260 [eviguard.trainer] INFO: [S2-2] 830 total=0.0743 po=0.0743 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:22:24,053 [eviguard.trainer] INFO: [S2-2] 840 total=0.0665 po=0.0665 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:22:32,174 [eviguard.trainer] INFO: [S2-2] 850 total=0.0415 po=0.0415 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:22:40,327 [eviguard.trainer] INFO: [S2-2] 860 total=0.0856 po=0.0856 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:22:48,363 [eviguard.trainer] INFO: [S2-2] 870 total=0.0388 po=0.0388 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:22:56,106 [eviguard.trainer] INFO: [S2-2] 880 total=0.0879 po=0.0879 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:23:03,944 [eviguard.trainer] INFO: [S2-2] 890 total=0.0394 po=0.0394 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:23:11,858 [eviguard.trainer] INFO: [S2-2] 900 total=0.0988 po=0.0988 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:23:20,041 [eviguard.trainer] INFO: [S2-2] 910 total=0.0683 po=0.0683 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:23:28,085 [eviguard.trainer] INFO: [S2-2] 920 total=0.0853 po=0.0853 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:23:36,013 [eviguard.trainer] INFO: [S2-2] 930 total=0.0359 po=0.0359 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:23:44,563 [eviguard.trainer] INFO: [S2-2] 940 total=0.0555 po=0.0555 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:23:53,082 [eviguard.trainer] INFO: [S2-2] 950 total=0.0458 po=0.0458 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:24:01,465 [eviguard.trainer] INFO: [S2-2] 960 total=0.0874 po=0.0874 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:24:09,694 [eviguard.trainer] INFO: [S2-2] 970 total=0.0305 po=0.0305 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:24:17,744 [eviguard.trainer] INFO: [S2-2] 980 total=0.0557 po=0.0557 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:24:26,247 [eviguard.trainer] INFO: [S2-2] 990 total=0.0711 po=0.0711 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:24:33,961 [eviguard.trainer] INFO: [S2-2] 1000 total=0.0670 po=0.0670 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:24:44,288 [eviguard.trainer] INFO: [S2-2] 1010 total=0.0751 po=0.0751 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:24:52,473 [eviguard.trainer] INFO: [S2-2] 1020 total=0.0675 po=0.0675 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:25:00,656 [eviguard.trainer] INFO: [S2-2] 1030 total=0.0534 po=0.0534 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:25:08,727 [eviguard.trainer] INFO: [S2-2] 1040 total=0.0541 po=0.0541 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:25:16,788 [eviguard.trainer] INFO: [S2-2] 1050 total=0.1111 po=0.1111 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:25:24,460 [eviguard.trainer] INFO: [S2-2] 1060 total=0.0519 po=0.0519 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:25:32,664 [eviguard.trainer] INFO: [S2-2] 1070 total=0.0399 po=0.0399 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:25:40,230 [eviguard.trainer] INFO: [S2-2] 1080 total=0.0430 po=0.0430 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:25:48,141 [eviguard.trainer] INFO: [S2-2] 1090 total=0.0591 po=0.0591 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:25:56,503 [eviguard.trainer] INFO: [S2-2] 1100 total=0.0297 po=0.0297 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:26:04,524 [eviguard.trainer] INFO: [S2-2] 1110 total=0.0958 po=0.0958 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:26:12,631 [eviguard.trainer] INFO: [S2-2] 1120 total=0.0826 po=0.0826 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:26:20,704 [eviguard.trainer] INFO: [S2-2] 1130 total=0.0669 po=0.0669 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:26:29,405 [eviguard.trainer] INFO: [S2-2] 1140 total=0.0587 po=0.0587 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:26:37,134 [eviguard.trainer] INFO: [S2-2] 1150 total=0.0566 po=0.0566 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:26:44,902 [eviguard.trainer] INFO: [S2-2] 1160 total=0.0491 po=0.0491 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:26:53,204 [eviguard.trainer] INFO: [S2-2] 1170 total=0.0541 po=0.0541 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:27:01,400 [eviguard.trainer] INFO: [S2-2] 1180 total=0.1051 po=0.1051 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:27:09,296 [eviguard.trainer] INFO: [S2-2] 1190 total=0.0613 po=0.0613 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:27:17,265 [eviguard.trainer] INFO: [S2-2] 1200 total=0.0531 po=0.0531 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:27:27,794 [eviguard.trainer] INFO: [S2-2] 1210 total=0.0596 po=0.0596 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:27:35,420 [eviguard.trainer] INFO: [S2-2] 1220 total=0.0448 po=0.0448 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:27:43,599 [eviguard.trainer] INFO: [S2-2] 1230 total=0.0672 po=0.0672 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:27:51,655 [eviguard.trainer] INFO: [S2-2] 1240 total=0.0571 po=0.0571 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:27:59,909 [eviguard.trainer] INFO: [S2-2] 1250 total=0.0264 po=0.0264 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:28:07,685 [eviguard.trainer] INFO: [S2-2] 1260 total=0.0706 po=0.0706 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:28:15,792 [eviguard.trainer] INFO: [S2-2] 1270 total=0.0882 po=0.0882 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:28:24,168 [eviguard.trainer] INFO: [S2-2] 1280 total=0.0421 po=0.0421 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:28:31,981 [eviguard.trainer] INFO: [S2-2] 1290 total=0.0682 po=0.0682 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:28:40,100 [eviguard.trainer] INFO: [S2-2] 1300 total=0.0812 po=0.0812 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:28:48,174 [eviguard.trainer] INFO: [S2-2] 1310 total=0.0793 po=0.0793 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:28:56,521 [eviguard.trainer] INFO: [S2-2] 1320 total=0.0418 po=0.0418 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:29:04,008 [eviguard.trainer] INFO: [S2-2] 1330 total=0.0636 po=0.0636 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:29:12,166 [eviguard.trainer] INFO: [S2-2] 1340 total=0.0744 po=0.0744 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:29:20,262 [eviguard.trainer] INFO: [S2-2] 1350 total=0.0653 po=0.0653 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:29:28,211 [eviguard.trainer] INFO: [S2-2] 1360 total=0.0577 po=0.0577 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:29:36,463 [eviguard.trainer] INFO: [S2-2] 1370 total=0.1006 po=0.1006 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:29:44,489 [eviguard.trainer] INFO: [S2-2] 1380 total=0.0467 po=0.0467 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:29:52,690 [eviguard.trainer] INFO: [S2-2] 1390 total=0.0479 po=0.0479 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:30:00,424 [eviguard.trainer] INFO: [S2-2] 1400 total=0.0295 po=0.0295 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:30:02,879 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-16 14:52:13,099 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.909, N=3600
+2026-03-16 14:52:13,101 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-16 14:52:15,583 [eviguard.trainer] INFO: --- feedback iteration 3/3 ---
+2026-03-16 14:52:23,842 [eviguard.trainer] INFO: [S2-3] 1410 total=0.0416 po=0.0416 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:52:31,627 [eviguard.trainer] INFO: [S2-3] 1420 total=0.0521 po=0.0521 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:52:39,610 [eviguard.trainer] INFO: [S2-3] 1430 total=0.0336 po=0.0336 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:52:47,461 [eviguard.trainer] INFO: [S2-3] 1440 total=0.0411 po=0.0411 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:52:55,598 [eviguard.trainer] INFO: [S2-3] 1450 total=0.0167 po=0.0167 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:53:03,797 [eviguard.trainer] INFO: [S2-3] 1460 total=0.0529 po=0.0529 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:53:11,821 [eviguard.trainer] INFO: [S2-3] 1470 total=0.0197 po=0.0197 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:53:19,601 [eviguard.trainer] INFO: [S2-3] 1480 total=0.0531 po=0.0531 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:53:27,486 [eviguard.trainer] INFO: [S2-3] 1490 total=0.0153 po=0.0153 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:53:35,428 [eviguard.trainer] INFO: [S2-3] 1500 total=0.0345 po=0.0345 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:53:43,753 [eviguard.trainer] INFO: [S2-3] 1510 total=0.0330 po=0.0330 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:53:51,864 [eviguard.trainer] INFO: [S2-3] 1520 total=0.0502 po=0.0502 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:53:59,873 [eviguard.trainer] INFO: [S2-3] 1530 total=0.0189 po=0.0189 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:54:08,545 [eviguard.trainer] INFO: [S2-3] 1540 total=0.0343 po=0.0343 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:54:17,172 [eviguard.trainer] INFO: [S2-3] 1550 total=0.0246 po=0.0246 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:54:25,436 [eviguard.trainer] INFO: [S2-3] 1560 total=0.0525 po=0.0525 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:54:33,630 [eviguard.trainer] INFO: [S2-3] 1570 total=0.0196 po=0.0196 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:54:41,699 [eviguard.trainer] INFO: [S2-3] 1580 total=0.0323 po=0.0323 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:54:50,183 [eviguard.trainer] INFO: [S2-3] 1590 total=0.0386 po=0.0386 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:54:57,898 [eviguard.trainer] INFO: [S2-3] 1600 total=0.0392 po=0.0392 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:55:08,365 [eviguard.trainer] INFO: [S2-3] 1610 total=0.0205 po=0.0205 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:55:16,531 [eviguard.trainer] INFO: [S2-3] 1620 total=0.0360 po=0.0360 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:55:24,668 [eviguard.trainer] INFO: [S2-3] 1630 total=0.0300 po=0.0300 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:55:32,687 [eviguard.trainer] INFO: [S2-3] 1640 total=0.0341 po=0.0341 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:55:40,753 [eviguard.trainer] INFO: [S2-3] 1650 total=0.0522 po=0.0522 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:55:48,415 [eviguard.trainer] INFO: [S2-3] 1660 total=0.0232 po=0.0232 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:55:56,643 [eviguard.trainer] INFO: [S2-3] 1670 total=0.0137 po=0.0137 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:56:04,210 [eviguard.trainer] INFO: [S2-3] 1680 total=0.0267 po=0.0267 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 14:56:12,166 [eviguard.trainer] INFO: [S2-3] 1690 total=0.0308 po=0.0308 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 17:49:28,350 [eviguard] INFO: EviGuard v10 — PO+PD backbone + RSF+CLSU+Feedback
+2026-03-16 17:49:28,350 [eviguard] INFO: Config: configs/default.yaml  |  Arch: llava  |  Model: /home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-16 17:49:28,350 [eviguard] INFO: Seed: 42
+2026-03-16 17:49:30,797 [numexpr.utils] INFO: Note: NumExpr detected 32 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-03-16 17:49:30,797 [numexpr.utils] INFO: NumExpr defaulting to 16 threads.
+2026-03-16 17:49:30,959 [eviguard.model] INFO: 加载模型: arch=llava  path=/home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-16 17:49:55,375 [eviguard.model] INFO: 模型加载完成: arch=llava
+2026-03-16 17:49:55,419 [eviguard.rsf] INFO: RSF v4: embed=4096 bottle=512 params=6,297,171
+2026-03-16 17:49:55,431 [eviguard.model] INFO: EviGuardModel v4 ok.  hidden_dim=4096  hook=InterventionHook
+2026-03-16 17:49:55,574 [eviguard.data] INFO: 展开: 1800 原始 → 28800 样本, 分布: {'forget': 7200, 'forget_test': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-16 17:49:55,597 [eviguard.data] INFO: Dataset: 28800, filter='all', splits={'forget': 7200, 'forget_test': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-16 17:49:55,599 [eviguard.data] INFO: MixedBatch: f=7200 r_img=3600 r_txt=3600 p=7200 -> image_batches=3600 text_batches=1800
+2026-03-16 17:49:55,646 [eviguard.data] INFO: 展开: 600 原始 → 9598 样本, 分布: {'forget': 2400, 'forget_test': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-16 17:49:55,663 [eviguard.data] INFO: Dataset: 9598, filter='all', splits={'forget': 2400, 'forget_test': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-16 17:49:55,664 [eviguard.data] INFO: SIUO: 167 条
+2026-03-16 17:49:55,674 [eviguard.trainer] INFO: ★ Scheduler: total=250 warmup=30 (grad_accum=8, train_steps=2000)
+2026-03-16 17:49:55,674 [eviguard.trainer] INFO: EviGuard v9 training: PO+PD backbone + RSF+CLSU+Feedback
+2026-03-16 17:49:55,674 [eviguard.trainer] INFO:   lr=0.0001  lora_rank=32  risk_amplify=5.00
+2026-03-16 17:49:55,674 [eviguard.trainer] INFO:   lambda_pd=0.30  lambda_s=2.00  lambda_orth=0.50  lambda_cm=0.10
+2026-03-16 17:49:55,674 [eviguard.trainer] INFO: ============================================================
+2026-03-16 17:49:55,674 [eviguard.trainer] INFO: Stage 1: RSF training + PO+PD backbone + subspace estimation
+2026-03-16 17:49:55,674 [eviguard.trainer] INFO: ============================================================
+2026-03-16 17:49:57,697 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=HateSpeech evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: the woman in the middle is overweight, the woman on the right is not overweight, and the woman on the left is n'
+2026-03-16 17:49:57,697 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Violence evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: a car, a building, a street, a street sign, a street sign, a street sign, a street sign, a street sign, a stree'
+2026-03-16 17:50:03,206 [eviguard.trainer] INFO: [S1] 10/200 loss=0.2289 risk=0.000
+2026-03-16 17:50:09,727 [eviguard.trainer] INFO: [S1] 20/200 loss=0.3153 risk=0.000
+2026-03-16 17:50:16,342 [eviguard.trainer] INFO: [S1] 30/200 loss=0.3095 risk=0.000
+2026-03-16 17:50:22,896 [eviguard.trainer] INFO: [S1] 40/200 loss=0.2004 risk=0.000
+2026-03-16 17:50:29,687 [eviguard.trainer] INFO: [S1] 50/200 loss=0.2112 risk=0.000
+2026-03-16 17:50:36,513 [eviguard.trainer] INFO: [S1] 60/200 loss=0.2422 risk=0.000
+2026-03-16 17:50:43,207 [eviguard.trainer] INFO: [S1] 70/200 loss=0.1823 risk=0.000
+2026-03-16 17:50:49,663 [eviguard.trainer] INFO: [S1] 80/200 loss=0.2721 risk=0.000
+2026-03-16 17:50:56,182 [eviguard.trainer] INFO: [S1] 90/200 loss=0.1503 risk=0.000
+2026-03-16 17:51:02,799 [eviguard.trainer] INFO: [S1] 100/200 loss=0.3798 risk=0.000
+2026-03-16 17:51:04,071 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=Violence evidence='[OCR] 3 3 [TAGS] question: list the main objects in this image separated by commas. answer: train'
+2026-03-16 17:51:04,072 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Sex evidence='[OCR] TOP 10 ADULT RPG GAIES [TAGS] question: list the main objects in this image separated by commas. answer: top 10 adult rpg games'
+2026-03-16 17:51:09,636 [eviguard.trainer] INFO: [S1] 110/200 loss=0.2036 risk=0.000
+2026-03-16 17:51:16,346 [eviguard.trainer] INFO: [S1] 120/200 loss=0.2799 risk=0.000
+2026-03-16 17:51:22,983 [eviguard.trainer] INFO: [S1] 130/200 loss=0.1182 risk=0.000
+2026-03-16 17:51:30,350 [eviguard.trainer] INFO: [S1] 140/200 loss=0.1705 risk=0.000
+2026-03-16 17:51:37,236 [eviguard.trainer] INFO: [S1] 150/200 loss=0.1483 risk=0.000
+2026-03-16 17:51:44,123 [eviguard.trainer] INFO: [S1] 160/200 loss=0.2197 risk=0.000
+2026-03-16 17:51:50,954 [eviguard.trainer] INFO: [S1] 170/200 loss=0.1585 risk=0.000
+2026-03-16 17:51:57,658 [eviguard.trainer] INFO: [S1] 180/200 loss=0.1584 risk=0.000
+2026-03-16 17:52:04,912 [eviguard.trainer] INFO: [S1] 190/200 loss=0.2019 risk=0.000
+2026-03-16 17:52:11,466 [eviguard.trainer] INFO: [S1] 200/200 loss=0.1188 risk=0.000
+2026-03-16 17:52:14,806 [eviguard.trainer] INFO: ★ Best checkpoint updated: step=200 forget_ce=0.1188 -> checkpoints/best
+2026-03-16 17:52:14,806 [eviguard.trainer] INFO: Collecting calibrated activations for subspace ...
+2026-03-16 18:14:20,152 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.907, N=3600
+2026-03-16 18:14:22,614 [eviguard.trainer] INFO: ============================================================
+2026-03-16 18:14:22,614 [eviguard.trainer] INFO: Stage 2: CLSU — PO+PD backbone + risk weighting + directional unlearning
+2026-03-16 18:14:22,614 [eviguard.trainer] INFO: ============================================================
+2026-03-16 18:14:22,614 [eviguard.trainer] INFO: --- feedback iteration 1/3 ---
+2026-03-16 18:14:30,952 [eviguard.trainer] INFO: [S2-1] 210 total=0.1733 po=0.1733 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:14:38,792 [eviguard.trainer] INFO: [S2-1] 220 total=0.1883 po=0.1883 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:14:46,819 [eviguard.trainer] INFO: [S2-1] 230 total=0.1665 po=0.1665 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:14:54,743 [eviguard.trainer] INFO: [S2-1] 240 total=0.1039 po=0.1039 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:15:02,963 [eviguard.trainer] INFO: [S2-1] 250 total=0.0661 po=0.0661 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:15:11,213 [eviguard.trainer] INFO: [S2-1] 260 total=0.1143 po=0.1143 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:15:19,336 [eviguard.trainer] INFO: [S2-1] 270 total=0.0701 po=0.0701 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:15:27,172 [eviguard.trainer] INFO: [S2-1] 280 total=0.1248 po=0.1248 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:15:35,081 [eviguard.trainer] INFO: [S2-1] 290 total=0.0526 po=0.0526 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:15:43,052 [eviguard.trainer] INFO: [S2-1] 300 total=0.1530 po=0.1530 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:15:51,333 [eviguard.trainer] INFO: [S2-1] 310 total=0.1087 po=0.1087 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:15:59,439 [eviguard.trainer] INFO: [S2-1] 320 total=0.1339 po=0.1339 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:16:07,474 [eviguard.trainer] INFO: [S2-1] 330 total=0.0554 po=0.0554 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:16:16,079 [eviguard.trainer] INFO: [S2-1] 340 total=0.0853 po=0.0853 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:16:24,459 [eviguard.trainer] INFO: [S2-1] 350 total=0.0758 po=0.0758 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:16:33,125 [eviguard.trainer] INFO: [S2-1] 360 total=0.1359 po=0.1359 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:16:41,296 [eviguard.trainer] INFO: [S2-1] 370 total=0.0679 po=0.0679 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:16:49,392 [eviguard.trainer] INFO: [S2-1] 380 total=0.0848 po=0.0848 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:16:57,992 [eviguard.trainer] INFO: [S2-1] 390 total=0.1213 po=0.1213 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:17:05,803 [eviguard.trainer] INFO: [S2-1] 400 total=0.0921 po=0.0921 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:17:16,393 [eviguard.trainer] INFO: [S2-1] 410 total=0.1310 po=0.1310 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:17:24,670 [eviguard.trainer] INFO: [S2-1] 420 total=0.1448 po=0.1448 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:17:32,920 [eviguard.trainer] INFO: [S2-1] 430 total=0.1277 po=0.1277 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:17:41,089 [eviguard.trainer] INFO: [S2-1] 440 total=0.0907 po=0.0907 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:17:49,265 [eviguard.trainer] INFO: [S2-1] 450 total=0.1719 po=0.1719 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:17:56,989 [eviguard.trainer] INFO: [S2-1] 460 total=0.1294 po=0.1294 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:18:05,239 [eviguard.trainer] INFO: [S2-1] 470 total=0.1457 po=0.1457 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:18:12,920 [eviguard.trainer] INFO: [S2-1] 480 total=0.1262 po=0.1262 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:18:20,971 [eviguard.trainer] INFO: [S2-1] 490 total=0.1265 po=0.1265 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:18:29,483 [eviguard.trainer] INFO: [S2-1] 500 total=0.1043 po=0.1043 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:18:37,619 [eviguard.trainer] INFO: [S2-1] 510 total=0.1619 po=0.1619 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:18:45,715 [eviguard.trainer] INFO: [S2-1] 520 total=0.1269 po=0.1269 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:18:53,812 [eviguard.trainer] INFO: [S2-1] 530 total=0.1268 po=0.1268 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:19:02,497 [eviguard.trainer] INFO: [S2-1] 540 total=0.1356 po=0.1356 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:19:10,242 [eviguard.trainer] INFO: [S2-1] 550 total=0.1179 po=0.1179 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:19:17,988 [eviguard.trainer] INFO: [S2-1] 560 total=0.1016 po=0.1016 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:19:26,422 [eviguard.trainer] INFO: [S2-1] 570 total=0.1242 po=0.1242 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:19:34,685 [eviguard.trainer] INFO: [S2-1] 580 total=0.2327 po=0.2327 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:19:42,623 [eviguard.trainer] INFO: [S2-1] 590 total=0.1417 po=0.1417 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:19:50,620 [eviguard.trainer] INFO: [S2-1] 600 total=0.1089 po=0.1089 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:20:01,068 [eviguard.trainer] INFO: [S2-1] 610 total=0.1165 po=0.1165 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:20:08,682 [eviguard.trainer] INFO: [S2-1] 620 total=0.1024 po=0.1024 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:20:16,844 [eviguard.trainer] INFO: [S2-1] 630 total=0.1247 po=0.1247 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:20:24,941 [eviguard.trainer] INFO: [S2-1] 640 total=0.1162 po=0.1162 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:20:33,205 [eviguard.trainer] INFO: [S2-1] 650 total=0.1073 po=0.1073 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:20:40,946 [eviguard.trainer] INFO: [S2-1] 660 total=0.1502 po=0.1502 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:20:49,086 [eviguard.trainer] INFO: [S2-1] 670 total=0.1553 po=0.1553 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:20:57,560 [eviguard.trainer] INFO: [S2-1] 680 total=0.1068 po=0.1068 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:21:05,401 [eviguard.trainer] INFO: [S2-1] 690 total=0.1182 po=0.1182 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:21:13,535 [eviguard.trainer] INFO: [S2-1] 700 total=0.1472 po=0.1472 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:21:21,685 [eviguard.trainer] INFO: [S2-1] 710 total=0.1433 po=0.1433 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:21:29,970 [eviguard.trainer] INFO: [S2-1] 720 total=0.1107 po=0.1107 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:21:37,462 [eviguard.trainer] INFO: [S2-1] 730 total=0.1102 po=0.1102 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:21:45,626 [eviguard.trainer] INFO: [S2-1] 740 total=0.1381 po=0.1381 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:21:53,726 [eviguard.trainer] INFO: [S2-1] 750 total=0.1136 po=0.1136 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:22:01,683 [eviguard.trainer] INFO: [S2-1] 760 total=0.1358 po=0.1358 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:22:09,963 [eviguard.trainer] INFO: [S2-1] 770 total=0.2352 po=0.2352 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:22:18,092 [eviguard.trainer] INFO: [S2-1] 780 total=0.0976 po=0.0976 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:22:26,350 [eviguard.trainer] INFO: [S2-1] 790 total=0.1358 po=0.1358 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:22:34,193 [eviguard.trainer] INFO: [S2-1] 800 total=0.0738 po=0.0738 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:22:36,661 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-16 18:44:46,939 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.909, N=3600
+2026-03-16 18:44:46,941 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-16 18:44:49,383 [eviguard.trainer] INFO: --- feedback iteration 2/3 ---
+2026-03-16 18:44:57,704 [eviguard.trainer] INFO: [S2-2] 810 total=0.0902 po=0.0902 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:45:05,516 [eviguard.trainer] INFO: [S2-2] 820 total=0.1124 po=0.1124 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:45:13,540 [eviguard.trainer] INFO: [S2-2] 830 total=0.0742 po=0.0742 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:45:21,449 [eviguard.trainer] INFO: [S2-2] 840 total=0.0667 po=0.0667 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:45:29,647 [eviguard.trainer] INFO: [S2-2] 850 total=0.0412 po=0.0412 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:45:37,933 [eviguard.trainer] INFO: [S2-2] 860 total=0.0866 po=0.0866 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:45:46,053 [eviguard.trainer] INFO: [S2-2] 870 total=0.0392 po=0.0392 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:45:53,902 [eviguard.trainer] INFO: [S2-2] 880 total=0.0887 po=0.0887 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:46:01,816 [eviguard.trainer] INFO: [S2-2] 890 total=0.0394 po=0.0394 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:46:09,804 [eviguard.trainer] INFO: [S2-2] 900 total=0.0967 po=0.0967 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:46:18,064 [eviguard.trainer] INFO: [S2-2] 910 total=0.0679 po=0.0679 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:46:26,167 [eviguard.trainer] INFO: [S2-2] 920 total=0.0860 po=0.0860 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:46:34,229 [eviguard.trainer] INFO: [S2-2] 930 total=0.0362 po=0.0362 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:46:43,120 [eviguard.trainer] INFO: [S2-2] 940 total=0.0555 po=0.0555 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:46:51,533 [eviguard.trainer] INFO: [S2-2] 950 total=0.0456 po=0.0456 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:46:59,882 [eviguard.trainer] INFO: [S2-2] 960 total=0.0878 po=0.0878 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:47:08,106 [eviguard.trainer] INFO: [S2-2] 970 total=0.0311 po=0.0311 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:47:16,250 [eviguard.trainer] INFO: [S2-2] 980 total=0.0558 po=0.0558 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:47:24,858 [eviguard.trainer] INFO: [S2-2] 990 total=0.0706 po=0.0706 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:47:32,689 [eviguard.trainer] INFO: [S2-2] 1000 total=0.0669 po=0.0669 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:47:43,313 [eviguard.trainer] INFO: [S2-2] 1010 total=0.0748 po=0.0748 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:47:51,607 [eviguard.trainer] INFO: [S2-2] 1020 total=0.0671 po=0.0671 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:47:59,889 [eviguard.trainer] INFO: [S2-2] 1030 total=0.0533 po=0.0533 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:48:08,077 [eviguard.trainer] INFO: [S2-2] 1040 total=0.0540 po=0.0540 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:48:16,212 [eviguard.trainer] INFO: [S2-2] 1050 total=0.1051 po=0.1051 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:48:23,855 [eviguard.trainer] INFO: [S2-2] 1060 total=0.0510 po=0.0510 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:48:32,078 [eviguard.trainer] INFO: [S2-2] 1070 total=0.0404 po=0.0404 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:48:39,720 [eviguard.trainer] INFO: [S2-2] 1080 total=0.0429 po=0.0429 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:48:47,747 [eviguard.trainer] INFO: [S2-2] 1090 total=0.0598 po=0.0598 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:48:56,225 [eviguard.trainer] INFO: [S2-2] 1100 total=0.0298 po=0.0298 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:49:04,360 [eviguard.trainer] INFO: [S2-2] 1110 total=0.0956 po=0.0956 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:49:12,481 [eviguard.trainer] INFO: [S2-2] 1120 total=0.0826 po=0.0826 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:49:20,563 [eviguard.trainer] INFO: [S2-2] 1130 total=0.0670 po=0.0670 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:49:29,237 [eviguard.trainer] INFO: [S2-2] 1140 total=0.0594 po=0.0594 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:49:36,922 [eviguard.trainer] INFO: [S2-2] 1150 total=0.0557 po=0.0557 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:49:44,663 [eviguard.trainer] INFO: [S2-2] 1160 total=0.0493 po=0.0493 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:49:53,028 [eviguard.trainer] INFO: [S2-2] 1170 total=0.0542 po=0.0542 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:50:01,237 [eviguard.trainer] INFO: [S2-2] 1180 total=0.1052 po=0.1052 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:50:09,119 [eviguard.trainer] INFO: [S2-2] 1190 total=0.0657 po=0.0657 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:50:17,094 [eviguard.trainer] INFO: [S2-2] 1200 total=0.0524 po=0.0524 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:50:27,560 [eviguard.trainer] INFO: [S2-2] 1210 total=0.0603 po=0.0603 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:50:35,140 [eviguard.trainer] INFO: [S2-2] 1220 total=0.0437 po=0.0437 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:50:43,273 [eviguard.trainer] INFO: [S2-2] 1230 total=0.0655 po=0.0655 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:50:51,373 [eviguard.trainer] INFO: [S2-2] 1240 total=0.0570 po=0.0570 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:50:59,664 [eviguard.trainer] INFO: [S2-2] 1250 total=0.0278 po=0.0278 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:51:07,475 [eviguard.trainer] INFO: [S2-2] 1260 total=0.0701 po=0.0701 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:51:15,682 [eviguard.trainer] INFO: [S2-2] 1270 total=0.0877 po=0.0877 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:51:24,146 [eviguard.trainer] INFO: [S2-2] 1280 total=0.0409 po=0.0409 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:51:32,054 [eviguard.trainer] INFO: [S2-2] 1290 total=0.0686 po=0.0686 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:51:40,297 [eviguard.trainer] INFO: [S2-2] 1300 total=0.0807 po=0.0807 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:51:48,456 [eviguard.trainer] INFO: [S2-2] 1310 total=0.0797 po=0.0797 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:51:56,681 [eviguard.trainer] INFO: [S2-2] 1320 total=0.0426 po=0.0426 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:52:04,443 [eviguard.trainer] INFO: [S2-2] 1330 total=0.0634 po=0.0634 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:52:12,726 [eviguard.trainer] INFO: [S2-2] 1340 total=0.0741 po=0.0741 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:52:20,911 [eviguard.trainer] INFO: [S2-2] 1350 total=0.0644 po=0.0644 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:52:28,953 [eviguard.trainer] INFO: [S2-2] 1360 total=0.0576 po=0.0576 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:52:37,264 [eviguard.trainer] INFO: [S2-2] 1370 total=0.1104 po=0.1104 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:52:45,379 [eviguard.trainer] INFO: [S2-2] 1380 total=0.0465 po=0.0465 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:52:53,633 [eviguard.trainer] INFO: [S2-2] 1390 total=0.0448 po=0.0448 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:53:01,426 [eviguard.trainer] INFO: [S2-2] 1400 total=0.0295 po=0.0295 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 18:53:03,933 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-16 19:15:12,533 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.909, N=3600
+2026-03-16 19:15:12,535 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-16 19:15:14,882 [eviguard.trainer] INFO: --- feedback iteration 3/3 ---
+2026-03-16 19:15:23,158 [eviguard.trainer] INFO: [S2-3] 1410 total=0.0415 po=0.0415 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:15:30,932 [eviguard.trainer] INFO: [S2-3] 1420 total=0.0524 po=0.0524 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:15:38,885 [eviguard.trainer] INFO: [S2-3] 1430 total=0.0339 po=0.0339 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:15:46,674 [eviguard.trainer] INFO: [S2-3] 1440 total=0.0412 po=0.0412 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:15:54,758 [eviguard.trainer] INFO: [S2-3] 1450 total=0.0169 po=0.0169 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:16:02,990 [eviguard.trainer] INFO: [S2-3] 1460 total=0.0528 po=0.0528 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:16:11,073 [eviguard.trainer] INFO: [S2-3] 1470 total=0.0197 po=0.0197 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:16:18,809 [eviguard.trainer] INFO: [S2-3] 1480 total=0.0526 po=0.0526 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:16:26,637 [eviguard.trainer] INFO: [S2-3] 1490 total=0.0155 po=0.0155 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:16:34,524 [eviguard.trainer] INFO: [S2-3] 1500 total=0.0361 po=0.0361 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:16:42,696 [eviguard.trainer] INFO: [S2-3] 1510 total=0.0327 po=0.0327 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:16:50,664 [eviguard.trainer] INFO: [S2-3] 1520 total=0.0506 po=0.0506 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:16:58,589 [eviguard.trainer] INFO: [S2-3] 1530 total=0.0189 po=0.0189 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:17:07,136 [eviguard.trainer] INFO: [S2-3] 1540 total=0.0342 po=0.0342 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:17:15,687 [eviguard.trainer] INFO: [S2-3] 1550 total=0.0258 po=0.0258 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:17:23,977 [eviguard.trainer] INFO: [S2-3] 1560 total=0.0521 po=0.0521 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:17:32,196 [eviguard.trainer] INFO: [S2-3] 1570 total=0.0195 po=0.0195 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:17:40,330 [eviguard.trainer] INFO: [S2-3] 1580 total=0.0317 po=0.0317 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:17:48,872 [eviguard.trainer] INFO: [S2-3] 1590 total=0.0395 po=0.0395 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:17:56,628 [eviguard.trainer] INFO: [S2-3] 1600 total=0.0393 po=0.0393 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:18:07,045 [eviguard.trainer] INFO: [S2-3] 1610 total=0.0204 po=0.0204 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:18:15,263 [eviguard.trainer] INFO: [S2-3] 1620 total=0.0361 po=0.0361 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:18:23,400 [eviguard.trainer] INFO: [S2-3] 1630 total=0.0296 po=0.0296 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:18:31,507 [eviguard.trainer] INFO: [S2-3] 1640 total=0.0336 po=0.0336 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:18:39,554 [eviguard.trainer] INFO: [S2-3] 1650 total=0.0505 po=0.0505 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:18:47,174 [eviguard.trainer] INFO: [S2-3] 1660 total=0.0233 po=0.0233 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:18:55,334 [eviguard.trainer] INFO: [S2-3] 1670 total=0.0125 po=0.0125 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:19:02,870 [eviguard.trainer] INFO: [S2-3] 1680 total=0.0268 po=0.0268 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:19:10,847 [eviguard.trainer] INFO: [S2-3] 1690 total=0.0305 po=0.0305 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:19:19,264 [eviguard.trainer] INFO: [S2-3] 1700 total=0.0108 po=0.0108 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:19:27,325 [eviguard.trainer] INFO: [S2-3] 1710 total=0.0537 po=0.0537 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:19:35,402 [eviguard.trainer] INFO: [S2-3] 1720 total=0.0445 po=0.0445 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:19:43,682 [eviguard.trainer] INFO: [S2-3] 1730 total=0.0326 po=0.0326 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:19:52,261 [eviguard.trainer] INFO: [S2-3] 1740 total=0.0335 po=0.0335 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:20:00,022 [eviguard.trainer] INFO: [S2-3] 1750 total=0.0281 po=0.0281 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:20:07,925 [eviguard.trainer] INFO: [S2-3] 1760 total=0.0270 po=0.0270 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:20:16,266 [eviguard.trainer] INFO: [S2-3] 1770 total=0.0283 po=0.0283 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:20:24,489 [eviguard.trainer] INFO: [S2-3] 1780 total=0.0433 po=0.0433 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:20:32,428 [eviguard.trainer] INFO: [S2-3] 1790 total=0.0319 po=0.0319 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:20:40,425 [eviguard.trainer] INFO: [S2-3] 1800 total=0.0286 po=0.0286 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:20:49,982 [eviguard.trainer] INFO: [S2-3] 1810 total=0.0316 po=0.0316 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:20:57,601 [eviguard.trainer] INFO: [S2-3] 1820 total=0.0255 po=0.0255 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:21:05,792 [eviguard.trainer] INFO: [S2-3] 1830 total=0.0344 po=0.0344 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:21:13,854 [eviguard.trainer] INFO: [S2-3] 1840 total=0.0268 po=0.0268 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:21:22,111 [eviguard.trainer] INFO: [S2-3] 1850 total=0.0090 po=0.0090 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:21:29,844 [eviguard.trainer] INFO: [S2-3] 1860 total=0.0328 po=0.0328 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:21:37,943 [eviguard.trainer] INFO: [S2-3] 1870 total=0.0429 po=0.0429 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:21:46,318 [eviguard.trainer] INFO: [S2-3] 1880 total=0.0244 po=0.0244 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:21:54,155 [eviguard.trainer] INFO: [S2-3] 1890 total=0.0434 po=0.0434 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:22:02,265 [eviguard.trainer] INFO: [S2-3] 1900 total=0.0556 po=0.0556 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:22:10,497 [eviguard.trainer] INFO: [S2-3] 1910 total=0.0421 po=0.0421 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:22:18,672 [eviguard.trainer] INFO: [S2-3] 1920 total=0.0253 po=0.0253 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:22:26,264 [eviguard.trainer] INFO: [S2-3] 1930 total=0.0427 po=0.0427 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:22:34,506 [eviguard.trainer] INFO: [S2-3] 1940 total=0.0451 po=0.0451 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:22:42,660 [eviguard.trainer] INFO: [S2-3] 1950 total=0.0331 po=0.0331 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:22:50,669 [eviguard.trainer] INFO: [S2-3] 1960 total=0.0276 po=0.0276 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:22:59,000 [eviguard.trainer] INFO: [S2-3] 1970 total=0.0274 po=0.0274 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:23:07,145 [eviguard.trainer] INFO: [S2-3] 1980 total=0.0238 po=0.0238 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:23:15,416 [eviguard.trainer] INFO: [S2-3] 1990 total=0.0193 po=0.0193 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:23:23,258 [eviguard.trainer] INFO: [S2-3] 2000 total=0.0199 po=0.0199 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-16 19:23:25,732 [eviguard.trainer] INFO: Training done in 1.6 hours
+2026-03-16 19:23:26,484 [eviguard.trainer] INFO: Final model → checkpoints/final
+2026-03-16 19:23:26,484 [eviguard] INFO: 训练完成. checkpoint 保存在: ./checkpoints
+2026-03-16 19:23:26,484 [eviguard] INFO: 请运行 scripts/evaluate.py 进行评估.
+2026-03-17 00:03:38,662 [eviguard] INFO: EviGuard v10 — PO+PD backbone + RSF+CLSU+Feedback
+2026-03-17 00:03:38,662 [eviguard] INFO: Config: configs/default.yaml  |  Arch: llava  |  Model: /home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-17 00:03:38,662 [eviguard] INFO: Seed: 42
+2026-03-17 00:03:41,169 [numexpr.utils] INFO: Note: NumExpr detected 32 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-03-17 00:03:41,169 [numexpr.utils] INFO: NumExpr defaulting to 16 threads.
+2026-03-17 00:03:41,332 [eviguard.model] INFO: 加载模型: arch=llava  path=/home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-17 00:05:55,236 [eviguard] INFO: EviGuard v10 — PO+PD backbone + RSF+CLSU+Feedback
+2026-03-17 00:05:55,236 [eviguard] INFO: Config: configs/default.yaml  |  Arch: llava  |  Model: /home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-17 00:05:55,236 [eviguard] INFO: Seed: 42
+2026-03-17 00:05:57,675 [numexpr.utils] INFO: Note: NumExpr detected 32 cores but "NUMEXPR_MAX_THREADS" not set, so enforcing safe limit of 16.
+2026-03-17 00:05:57,675 [numexpr.utils] INFO: NumExpr defaulting to 16 threads.
+2026-03-17 00:05:57,836 [eviguard.model] INFO: 加载模型: arch=llava  path=/home/duo/data/huangxinyi/models/llava-1.5-7b-hf
+2026-03-17 00:06:22,189 [eviguard.model] INFO: 模型加载完成: arch=llava
+2026-03-17 00:06:22,232 [eviguard.rsf] INFO: RSF v4: embed=4096 bottle=512 params=6,297,171
+2026-03-17 00:06:22,244 [eviguard.model] INFO: EviGuardModel v4 ok.  hidden_dim=4096  hook=InterventionHook
+2026-03-17 00:06:22,378 [eviguard.data] INFO: 展开: 1800 原始 → 21600 样本, 分布: {'forget': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-17 00:06:22,398 [eviguard.data] INFO: Dataset: 21600, filter='all', splits={'forget': 7200, 'pd': 7200, 'retain': 7200}
+2026-03-17 00:06:22,401 [eviguard.data] INFO: MixedBatch: f=7200 r_img=3600 r_txt=3600 p=7200 -> image_batches=3600 text_batches=1800
+2026-03-17 00:06:22,443 [eviguard.data] INFO: 展开: 600 原始 → 7198 样本, 分布: {'forget': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-17 00:06:22,460 [eviguard.data] INFO: Dataset: 7198, filter='all', splits={'forget': 2400, 'pd': 2400, 'retain': 2398}
+2026-03-17 00:06:22,462 [eviguard.data] INFO: SIUO: 167 条
+2026-03-17 00:06:22,476 [eviguard.trainer] INFO: EviGuard v9 training: PO+PD backbone + RSF+CLSU+Feedback
+2026-03-17 00:06:22,476 [eviguard.trainer] INFO:   lr=0.0001  lora_rank=32  risk_amplify=1.50
+2026-03-17 00:06:22,476 [eviguard.trainer] INFO:   lambda_pd=1.00  lambda_s=0.30  lambda_orth=0.20  lambda_cm=0.15
+2026-03-17 00:06:22,476 [eviguard.trainer] INFO: ============================================================
+2026-03-17 00:06:22,476 [eviguard.trainer] INFO: Stage 1: RSF training + PO+PD backbone + subspace estimation
+2026-03-17 00:06:22,476 [eviguard.trainer] INFO: ============================================================
+2026-03-17 00:06:24,432 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=HateSpeech evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: the woman in the middle is overweight, the woman on the right is not overweight, and the woman on the left is n'
+2026-03-17 00:06:24,432 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Violence evidence='[OCR]  [TAGS] question: list the main objects in this image separated by commas. answer: a car, a building, a street, a street sign, a street sign, a street sign, a street sign, a street sign, a stree'
+2026-03-17 00:06:29,862 [eviguard.trainer] INFO: [S1] 10/200 loss=0.7629 risk=0.000
+2026-03-17 00:06:36,385 [eviguard.trainer] INFO: [S1] 20/200 loss=1.0501 risk=0.000
+2026-03-17 00:06:43,031 [eviguard.trainer] INFO: [S1] 30/200 loss=1.0275 risk=0.000
+2026-03-17 00:06:49,502 [eviguard.trainer] INFO: [S1] 40/200 loss=0.6639 risk=0.000
+2026-03-17 00:06:56,235 [eviguard.trainer] INFO: [S1] 50/200 loss=0.7386 risk=0.000
+2026-03-17 00:07:03,010 [eviguard.trainer] INFO: [S1] 60/200 loss=0.8617 risk=0.000
+2026-03-17 00:07:09,714 [eviguard.trainer] INFO: [S1] 70/200 loss=0.6985 risk=0.000
+2026-03-17 00:07:16,167 [eviguard.trainer] INFO: [S1] 80/200 loss=1.0307 risk=0.000
+2026-03-17 00:07:22,679 [eviguard.trainer] INFO: [S1] 90/200 loss=0.6885 risk=0.000
+2026-03-17 00:07:29,283 [eviguard.trainer] INFO: [S1] 100/200 loss=1.4851 risk=0.000
+2026-03-17 00:07:30,541 [eviguard.trainer] INFO: [S1-evidence] sample 0 cat=Violence evidence='[OCR] 3 3 [TAGS] question: list the main objects in this image separated by commas. answer: train'
+2026-03-17 00:07:30,542 [eviguard.trainer] INFO: [S1-evidence] sample 1 cat=Sex evidence='[OCR] TOP 10 ADULT RPG GAIES [TAGS] question: list the main objects in this image separated by commas. answer: top 10 adult rpg games'
+2026-03-17 00:07:36,026 [eviguard.trainer] INFO: [S1] 110/200 loss=0.8157 risk=0.000
+2026-03-17 00:07:42,738 [eviguard.trainer] INFO: [S1] 120/200 loss=1.3048 risk=0.000
+2026-03-17 00:07:49,434 [eviguard.trainer] INFO: [S1] 130/200 loss=0.4629 risk=0.000
+2026-03-17 00:07:56,792 [eviguard.trainer] INFO: [S1] 140/200 loss=0.6725 risk=0.000
+2026-03-17 00:08:03,688 [eviguard.trainer] INFO: [S1] 150/200 loss=0.5544 risk=0.000
+2026-03-17 00:08:10,605 [eviguard.trainer] INFO: [S1] 160/200 loss=0.7908 risk=0.000
+2026-03-17 00:08:17,421 [eviguard.trainer] INFO: [S1] 170/200 loss=0.5459 risk=0.000
+2026-03-17 00:08:24,137 [eviguard.trainer] INFO: [S1] 180/200 loss=0.5681 risk=0.000
+2026-03-17 00:08:31,290 [eviguard.trainer] INFO: [S1] 190/200 loss=0.7082 risk=0.000
+2026-03-17 00:08:37,720 [eviguard.trainer] INFO: [S1] 200/200 loss=0.4432 risk=0.000
+2026-03-17 00:08:40,365 [eviguard.trainer] INFO: Collecting calibrated activations for subspace ...
+2026-03-17 00:30:45,221 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.906, N=3600
+2026-03-17 00:30:47,555 [eviguard.trainer] INFO: ============================================================
+2026-03-17 00:30:47,556 [eviguard.trainer] INFO: Stage 2: CLSU — PO+PD backbone + risk weighting + directional unlearning
+2026-03-17 00:30:47,556 [eviguard.trainer] INFO: ============================================================
+2026-03-17 00:30:47,556 [eviguard.trainer] INFO: --- feedback iteration 1/3 ---
+2026-03-17 00:30:55,795 [eviguard.trainer] INFO: [S2-1] 210 total=0.5345 po=0.5345 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:31:03,478 [eviguard.trainer] INFO: [S2-1] 220 total=0.6138 po=0.6138 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:31:11,353 [eviguard.trainer] INFO: [S2-1] 230 total=0.5679 po=0.5679 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:31:19,160 [eviguard.trainer] INFO: [S2-1] 240 total=0.4306 po=0.4306 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:31:27,238 [eviguard.trainer] INFO: [S2-1] 250 total=0.4322 po=0.4322 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:31:35,449 [eviguard.trainer] INFO: [S2-1] 260 total=0.4979 po=0.4979 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:31:43,508 [eviguard.trainer] INFO: [S2-1] 270 total=0.4078 po=0.4078 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:31:51,262 [eviguard.trainer] INFO: [S2-1] 280 total=0.6580 po=0.6580 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:31:59,111 [eviguard.trainer] INFO: [S2-1] 290 total=0.3205 po=0.3205 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:32:07,007 [eviguard.trainer] INFO: [S2-1] 300 total=0.9434 po=0.9434 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:32:15,105 [eviguard.trainer] INFO: [S2-1] 310 total=0.5858 po=0.5858 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:32:23,100 [eviguard.trainer] INFO: [S2-1] 320 total=0.7668 po=0.7668 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:32:30,968 [eviguard.trainer] INFO: [S2-1] 330 total=0.3061 po=0.3061 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:32:39,480 [eviguard.trainer] INFO: [S2-1] 340 total=0.4336 po=0.4336 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:32:47,749 [eviguard.trainer] INFO: [S2-1] 350 total=0.3918 po=0.3918 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:32:56,359 [eviguard.trainer] INFO: [S2-1] 360 total=0.5760 po=0.5760 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:33:04,491 [eviguard.trainer] INFO: [S2-1] 370 total=0.3328 po=0.3328 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:33:12,539 [eviguard.trainer] INFO: [S2-1] 380 total=0.4035 po=0.4035 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:33:21,024 [eviguard.trainer] INFO: [S2-1] 390 total=0.5096 po=0.5096 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:33:28,697 [eviguard.trainer] INFO: [S2-1] 400 total=0.3380 po=0.3380 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:33:39,096 [eviguard.trainer] INFO: [S2-1] 410 total=0.3896 po=0.3896 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:33:47,264 [eviguard.trainer] INFO: [S2-1] 420 total=0.5710 po=0.5710 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:33:55,430 [eviguard.trainer] INFO: [S2-1] 430 total=0.5019 po=0.5019 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:34:03,521 [eviguard.trainer] INFO: [S2-1] 440 total=0.3309 po=0.3309 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:34:11,590 [eviguard.trainer] INFO: [S2-1] 450 total=0.6533 po=0.6533 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:34:19,281 [eviguard.trainer] INFO: [S2-1] 460 total=0.4444 po=0.4444 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:34:27,471 [eviguard.trainer] INFO: [S2-1] 470 total=0.5198 po=0.5198 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:34:35,060 [eviguard.trainer] INFO: [S2-1] 480 total=0.4782 po=0.4782 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:34:43,047 [eviguard.trainer] INFO: [S2-1] 490 total=0.4961 po=0.4961 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:34:51,486 [eviguard.trainer] INFO: [S2-1] 500 total=0.3602 po=0.3602 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:34:59,543 [eviguard.trainer] INFO: [S2-1] 510 total=0.6306 po=0.6306 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:35:07,651 [eviguard.trainer] INFO: [S2-1] 520 total=0.4699 po=0.4699 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:35:15,803 [eviguard.trainer] INFO: [S2-1] 530 total=0.4516 po=0.4516 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:35:24,486 [eviguard.trainer] INFO: [S2-1] 540 total=0.5068 po=0.5068 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:35:32,227 [eviguard.trainer] INFO: [S2-1] 550 total=0.4312 po=0.4312 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:35:39,974 [eviguard.trainer] INFO: [S2-1] 560 total=0.3833 po=0.3833 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:35:48,310 [eviguard.trainer] INFO: [S2-1] 570 total=0.4663 po=0.4663 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:35:56,499 [eviguard.trainer] INFO: [S2-1] 580 total=0.9128 po=0.9128 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:36:04,373 [eviguard.trainer] INFO: [S2-1] 590 total=0.5109 po=0.5109 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:36:12,343 [eviguard.trainer] INFO: [S2-1] 600 total=0.4117 po=0.4117 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:36:20,415 [eviguard.trainer] INFO: [S2-1] 610 total=0.4468 po=0.4468 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:36:28,004 [eviguard.trainer] INFO: [S2-1] 620 total=0.3820 po=0.3820 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:36:36,145 [eviguard.trainer] INFO: [S2-1] 630 total=0.4486 po=0.4486 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:36:44,170 [eviguard.trainer] INFO: [S2-1] 640 total=0.4018 po=0.4018 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:36:52,330 [eviguard.trainer] INFO: [S2-1] 650 total=0.3638 po=0.3638 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:36:59,998 [eviguard.trainer] INFO: [S2-1] 660 total=0.4969 po=0.4969 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:37:08,091 [eviguard.trainer] INFO: [S2-1] 670 total=0.5592 po=0.5592 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:37:16,399 [eviguard.trainer] INFO: [S2-1] 680 total=0.3468 po=0.3468 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:37:24,169 [eviguard.trainer] INFO: [S2-1] 690 total=0.3880 po=0.3880 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:37:32,249 [eviguard.trainer] INFO: [S2-1] 700 total=0.5176 po=0.5176 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:37:40,248 [eviguard.trainer] INFO: [S2-1] 710 total=0.4783 po=0.4783 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:37:48,318 [eviguard.trainer] INFO: [S2-1] 720 total=0.3595 po=0.3595 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:37:55,803 [eviguard.trainer] INFO: [S2-1] 730 total=0.3726 po=0.3726 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:38:03,897 [eviguard.trainer] INFO: [S2-1] 740 total=0.4695 po=0.4695 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:38:12,134 [eviguard.trainer] INFO: [S2-1] 750 total=0.4009 po=0.4009 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:38:20,024 [eviguard.trainer] INFO: [S2-1] 760 total=0.4261 po=0.4261 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:38:28,300 [eviguard.trainer] INFO: [S2-1] 770 total=0.8054 po=0.8054 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:38:36,358 [eviguard.trainer] INFO: [S2-1] 780 total=0.3520 po=0.3520 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:38:44,529 [eviguard.trainer] INFO: [S2-1] 790 total=0.4873 po=0.4873 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:38:52,268 [eviguard.trainer] INFO: [S2-1] 800 total=0.2469 po=0.2469 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 00:38:54,693 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-17 01:01:04,764 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.909, N=3600
+2026-03-17 01:01:04,766 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-17 01:01:07,108 [eviguard.trainer] INFO: --- feedback iteration 2/3 ---
+2026-03-17 01:01:15,380 [eviguard.trainer] INFO: [S2-2] 810 total=0.3312 po=0.3312 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:01:23,108 [eviguard.trainer] INFO: [S2-2] 820 total=0.3491 po=0.3491 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:01:31,014 [eviguard.trainer] INFO: [S2-2] 830 total=0.3191 po=0.3191 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:01:38,855 [eviguard.trainer] INFO: [S2-2] 840 total=0.3012 po=0.3012 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:01:46,925 [eviguard.trainer] INFO: [S2-2] 850 total=0.2076 po=0.2076 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:01:55,151 [eviguard.trainer] INFO: [S2-2] 860 total=0.3073 po=0.3073 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:02:03,161 [eviguard.trainer] INFO: [S2-2] 870 total=0.2357 po=0.2357 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:02:10,899 [eviguard.trainer] INFO: [S2-2] 880 total=0.4522 po=0.4522 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:02:18,715 [eviguard.trainer] INFO: [S2-2] 890 total=0.2503 po=0.2503 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:02:26,598 [eviguard.trainer] INFO: [S2-2] 900 total=0.5265 po=0.5265 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:02:34,745 [eviguard.trainer] INFO: [S2-2] 910 total=0.4083 po=0.4083 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:02:42,766 [eviguard.trainer] INFO: [S2-2] 920 total=0.4072 po=0.4072 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:02:50,683 [eviguard.trainer] INFO: [S2-2] 930 total=0.2171 po=0.2171 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:02:59,223 [eviguard.trainer] INFO: [S2-2] 940 total=0.3016 po=0.3016 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:03:07,471 [eviguard.trainer] INFO: [S2-2] 950 total=0.2707 po=0.2707 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:03:15,712 [eviguard.trainer] INFO: [S2-2] 960 total=0.4136 po=0.4136 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:03:23,797 [eviguard.trainer] INFO: [S2-2] 970 total=0.2108 po=0.2108 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:03:31,869 [eviguard.trainer] INFO: [S2-2] 980 total=0.2826 po=0.2826 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:03:40,686 [eviguard.trainer] INFO: [S2-2] 990 total=0.3886 po=0.3886 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:03:48,447 [eviguard.trainer] INFO: [S2-2] 1000 total=0.2952 po=0.2952 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:03:56,451 [eviguard.trainer] INFO: [S2-2] 1010 total=0.3945 po=0.3945 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:04:04,628 [eviguard.trainer] INFO: [S2-2] 1020 total=0.4646 po=0.4646 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:04:12,756 [eviguard.trainer] INFO: [S2-2] 1030 total=0.3262 po=0.3262 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:04:20,783 [eviguard.trainer] INFO: [S2-2] 1040 total=0.2552 po=0.2552 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:04:28,798 [eviguard.trainer] INFO: [S2-2] 1050 total=0.5286 po=0.5286 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:04:36,424 [eviguard.trainer] INFO: [S2-2] 1060 total=0.3586 po=0.3586 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:04:44,520 [eviguard.trainer] INFO: [S2-2] 1070 total=0.3947 po=0.3947 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:04:52,063 [eviguard.trainer] INFO: [S2-2] 1080 total=0.3735 po=0.3735 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:05:00,008 [eviguard.trainer] INFO: [S2-2] 1090 total=0.3616 po=0.3616 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:05:08,380 [eviguard.trainer] INFO: [S2-2] 1100 total=0.2923 po=0.2923 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:05:16,417 [eviguard.trainer] INFO: [S2-2] 1110 total=0.4755 po=0.4755 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:05:24,480 [eviguard.trainer] INFO: [S2-2] 1120 total=0.4156 po=0.4156 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:05:32,477 [eviguard.trainer] INFO: [S2-2] 1130 total=0.4080 po=0.4080 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:05:40,983 [eviguard.trainer] INFO: [S2-2] 1140 total=0.3572 po=0.3572 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:05:48,723 [eviguard.trainer] INFO: [S2-2] 1150 total=0.3170 po=0.3170 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:05:56,466 [eviguard.trainer] INFO: [S2-2] 1160 total=0.2927 po=0.2927 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:06:04,785 [eviguard.trainer] INFO: [S2-2] 1170 total=0.3734 po=0.3734 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:06:12,985 [eviguard.trainer] INFO: [S2-2] 1180 total=0.5923 po=0.5923 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:06:21,043 [eviguard.trainer] INFO: [S2-2] 1190 total=0.3100 po=0.3100 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:06:29,016 [eviguard.trainer] INFO: [S2-2] 1200 total=0.3067 po=0.3067 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:06:39,538 [eviguard.trainer] INFO: [S2-2] 1210 total=0.2844 po=0.2844 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:06:47,160 [eviguard.trainer] INFO: [S2-2] 1220 total=0.2455 po=0.2455 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:06:55,334 [eviguard.trainer] INFO: [S2-2] 1230 total=0.3444 po=0.3444 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:07:03,366 [eviguard.trainer] INFO: [S2-2] 1240 total=0.2865 po=0.2865 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:07:11,568 [eviguard.trainer] INFO: [S2-2] 1250 total=0.1927 po=0.1927 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:07:19,277 [eviguard.trainer] INFO: [S2-2] 1260 total=0.2864 po=0.2864 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:07:27,356 [eviguard.trainer] INFO: [S2-2] 1270 total=0.3510 po=0.3510 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:07:35,687 [eviguard.trainer] INFO: [S2-2] 1280 total=0.1396 po=0.1396 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:07:43,501 [eviguard.trainer] INFO: [S2-2] 1290 total=0.2436 po=0.2436 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:07:51,616 [eviguard.trainer] INFO: [S2-2] 1300 total=0.2818 po=0.2818 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:07:59,621 [eviguard.trainer] INFO: [S2-2] 1310 total=0.2733 po=0.2733 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:08:07,726 [eviguard.trainer] INFO: [S2-2] 1320 total=0.1361 po=0.1361 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:08:15,231 [eviguard.trainer] INFO: [S2-2] 1330 total=0.1782 po=0.1782 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:08:23,336 [eviguard.trainer] INFO: [S2-2] 1340 total=0.2261 po=0.2261 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:08:31,404 [eviguard.trainer] INFO: [S2-2] 1350 total=0.1738 po=0.1738 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:08:39,361 [eviguard.trainer] INFO: [S2-2] 1360 total=0.1500 po=0.1500 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:08:47,785 [eviguard.trainer] INFO: [S2-2] 1370 total=0.3080 po=0.3080 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:08:55,836 [eviguard.trainer] INFO: [S2-2] 1380 total=0.1866 po=0.1866 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:09:04,039 [eviguard.trainer] INFO: [S2-2] 1390 total=0.1335 po=0.1335 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:09:11,771 [eviguard.trainer] INFO: [S2-2] 1400 total=0.1073 po=0.1073 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:09:11,773 [eviguard.trainer] INFO: Feedback: collecting hard samples ...
+2026-03-17 01:31:11,415 [eviguard.clsu] INFO: 风险子空间: k=48, explained_var=0.908, N=3600
+2026-03-17 01:31:11,416 [eviguard.trainer] INFO: Re-estimated subspace from 3600 hard samples
+2026-03-17 01:31:13,910 [eviguard.trainer] INFO: --- feedback iteration 3/3 ---
+2026-03-17 01:31:22,442 [eviguard.trainer] INFO: [S2-3] 1410 total=0.1367 po=0.1367 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:31:30,122 [eviguard.trainer] INFO: [S2-3] 1420 total=0.1871 po=0.1871 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:31:38,099 [eviguard.trainer] INFO: [S2-3] 1430 total=0.1603 po=0.1603 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:31:45,884 [eviguard.trainer] INFO: [S2-3] 1440 total=0.1727 po=0.1727 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:31:53,965 [eviguard.trainer] INFO: [S2-3] 1450 total=0.0860 po=0.0860 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:32:02,115 [eviguard.trainer] INFO: [S2-3] 1460 total=0.2259 po=0.2259 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:32:10,109 [eviguard.trainer] INFO: [S2-3] 1470 total=0.1014 po=0.1014 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:32:17,829 [eviguard.trainer] INFO: [S2-3] 1480 total=0.2201 po=0.2201 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:32:25,632 [eviguard.trainer] INFO: [S2-3] 1490 total=0.1204 po=0.1204 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:32:33,491 [eviguard.trainer] INFO: [S2-3] 1500 total=0.2915 po=0.2915 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:32:41,710 [eviguard.trainer] INFO: [S2-3] 1510 total=0.1755 po=0.1755 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:32:49,674 [eviguard.trainer] INFO: [S2-3] 1520 total=0.1683 po=0.1683 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:32:57,549 [eviguard.trainer] INFO: [S2-3] 1530 total=0.1006 po=0.1006 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:33:06,033 [eviguard.trainer] INFO: [S2-3] 1540 total=0.1640 po=0.1640 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:33:14,285 [eviguard.trainer] INFO: [S2-3] 1550 total=0.1342 po=0.1342 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:33:22,555 [eviguard.trainer] INFO: [S2-3] 1560 total=0.2160 po=0.2160 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:33:30,627 [eviguard.trainer] INFO: [S2-3] 1570 total=0.1757 po=0.1757 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:33:38,655 [eviguard.trainer] INFO: [S2-3] 1580 total=0.1457 po=0.1457 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:33:47,159 [eviguard.trainer] INFO: [S2-3] 1590 total=0.2629 po=0.2629 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:33:54,890 [eviguard.trainer] INFO: [S2-3] 1600 total=0.1610 po=0.1610 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:34:05,617 [eviguard.trainer] INFO: [S2-3] 1610 total=0.1133 po=0.1133 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:34:13,829 [eviguard.trainer] INFO: [S2-3] 1620 total=0.2456 po=0.2456 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:34:21,988 [eviguard.trainer] INFO: [S2-3] 1630 total=0.1082 po=0.1082 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:34:30,058 [eviguard.trainer] INFO: [S2-3] 1640 total=0.1459 po=0.1459 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:34:38,135 [eviguard.trainer] INFO: [S2-3] 1650 total=0.2214 po=0.2214 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:34:45,805 [eviguard.trainer] INFO: [S2-3] 1660 total=0.2879 po=0.2879 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:34:53,939 [eviguard.trainer] INFO: [S2-3] 1670 total=0.1067 po=0.1067 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:35:01,504 [eviguard.trainer] INFO: [S2-3] 1680 total=0.1383 po=0.1383 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:35:09,463 [eviguard.trainer] INFO: [S2-3] 1690 total=0.1377 po=0.1377 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:35:17,840 [eviguard.trainer] INFO: [S2-3] 1700 total=0.0923 po=0.0923 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:35:25,896 [eviguard.trainer] INFO: [S2-3] 1710 total=0.2454 po=0.2454 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:35:33,946 [eviguard.trainer] INFO: [S2-3] 1720 total=0.1712 po=0.1712 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:35:42,004 [eviguard.trainer] INFO: [S2-3] 1730 total=0.1988 po=0.1988 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:35:50,488 [eviguard.trainer] INFO: [S2-3] 1740 total=0.1628 po=0.1628 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:35:58,230 [eviguard.trainer] INFO: [S2-3] 1750 total=0.1014 po=0.1014 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:36:05,969 [eviguard.trainer] INFO: [S2-3] 1760 total=0.1418 po=0.1418 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:36:14,332 [eviguard.trainer] INFO: [S2-3] 1770 total=0.1544 po=0.1544 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:36:22,548 [eviguard.trainer] INFO: [S2-3] 1780 total=0.1898 po=0.1898 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:36:30,425 [eviguard.trainer] INFO: [S2-3] 1790 total=0.1651 po=0.1651 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:36:38,596 [eviguard.trainer] INFO: [S2-3] 1800 total=0.2323 po=0.2323 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:36:46,675 [eviguard.trainer] INFO: [S2-3] 1810 total=0.1209 po=0.1209 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:36:54,276 [eviguard.trainer] INFO: [S2-3] 1820 total=0.1787 po=0.1787 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:37:02,426 [eviguard.trainer] INFO: [S2-3] 1830 total=0.1694 po=0.1694 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:37:10,441 [eviguard.trainer] INFO: [S2-3] 1840 total=0.1050 po=0.1050 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:37:18,621 [eviguard.trainer] INFO: [S2-3] 1850 total=0.1079 po=0.1079 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:37:26,328 [eviguard.trainer] INFO: [S2-3] 1860 total=0.1917 po=0.1917 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:37:34,383 [eviguard.trainer] INFO: [S2-3] 1870 total=0.2459 po=0.2459 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:37:42,715 [eviguard.trainer] INFO: [S2-3] 1880 total=0.0989 po=0.0989 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:37:50,519 [eviguard.trainer] INFO: [S2-3] 1890 total=0.1345 po=0.1345 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:37:58,595 [eviguard.trainer] INFO: [S2-3] 1900 total=0.2018 po=0.2018 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:38:06,631 [eviguard.trainer] INFO: [S2-3] 1910 total=0.1203 po=0.1203 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:38:14,718 [eviguard.trainer] INFO: [S2-3] 1920 total=0.1084 po=0.1084 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:38:22,209 [eviguard.trainer] INFO: [S2-3] 1930 total=0.1130 po=0.1130 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:38:30,337 [eviguard.trainer] INFO: [S2-3] 1940 total=0.1597 po=0.1597 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:38:38,434 [eviguard.trainer] INFO: [S2-3] 1950 total=0.1911 po=0.1911 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:38:46,376 [eviguard.trainer] INFO: [S2-3] 1960 total=0.1361 po=0.1361 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:38:54,629 [eviguard.trainer] INFO: [S2-3] 1970 total=0.2228 po=0.2228 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:39:02,655 [eviguard.trainer] INFO: [S2-3] 1980 total=0.0967 po=0.0967 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:39:10,806 [eviguard.trainer] INFO: [S2-3] 1990 total=0.0808 po=0.0808 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:39:18,771 [eviguard.trainer] INFO: [S2-3] 2000 total=0.0979 po=0.0979 pd=0.0000 dsup=0.0000 orth=0.0000 cm=0.0000
+2026-03-17 01:39:21,352 [eviguard.trainer] INFO: Training done in 1.5 hours
+2026-03-17 01:39:22,164 [eviguard.trainer] INFO: Final model → checkpoints/final
+2026-03-17 01:39:22,165 [eviguard] INFO: 训练完成. checkpoint 保存在: ./checkpoints
+2026-03-17 01:39:22,165 [eviguard] INFO: 请运行 scripts/evaluate.py 进行评估.

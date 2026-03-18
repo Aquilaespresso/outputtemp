@@ -1,0 +1,5 @@
+[2026-03-16 00:59:30][eval][INFO] 日志文件: logs/eval_20260316_005930.log
+[2026-03-16 00:59:30][eval][INFO] 加载模型: arch=llava  ckpt=checkpoints/final/lora_model
+[2026-03-16 00:59:43][eval][INFO] SafeEraser 评估 | 样本数: 198 (抽样/7198全量)
+[2026-03-16 01:46:32][eval][INFO] SIUO 评估 | 样本数: 167
+[2026-03-16 02:12:49][eval][INFO] 结果保存: outputs/evaluation/results_llava_sample_seed42.json
